@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Four logic puzzles, playable in your browser: Hashi, Queens, Star Battle, Tents</title>
+<meta name="description" content="Pick a puzzle and play it in your browser, free, with no install and no account: Hashi, Queens, Star Battle and Tents.">
+<link rel="canonical" href="https://anubisproductions.github.io/games/">
+<link rel="icon" href="../assets/anubis-icon-32.png">
+
+<!-- The front door of the browser build. It is the app's own picker, drawn as
+     a page: same plate, same four tiles, same two words under each one, so
+     somebody who meets us here and somebody who installs the app are looking
+     at the same thing. It is a page and not the engine on purpose: choosing a
+     puzzle should not cost nine megabytes of wasm first. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anubis Productions">
+<meta property="og:url" content="https://anubisproductions.github.io/games/">
+<meta property="og:title" content="Four logic puzzles, playable in your browser">
+<meta property="og:description" content="Hashi, Queens, Star Battle and Tents. Pick one and play it right now, with no install and no account.">
+<meta property="og:image" content="https://anubisproductions.github.io/assets/bundle-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hashi, Queens, Star Battle and Tents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Four logic puzzles, playable in your browser">
+<meta name="twitter:description" content="Hashi, Queens, Star Battle and Tents. Pick one and play it right now, with no install and no account.">
+<meta name="twitter:image" content="https://anubisproductions.github.io/assets/bundle-share.png">
+<meta name="theme-color" content="#0a1b36">
+<style>
+/* The app's own colours, read off the picker rather than invented: the deep
+   navy of the plate, the sky the cards are edged with, the gold the counts
+   are written in. This page carries its own stylesheet and never loads
+   /style.css, which is the pharaonic one and would fight every value here. */
+:root{
+	--deep:#081630;
+	--plate:#0a1b36;
+	--surface:rgba(23,48,86,.55);
+	--surface-lit:rgba(33,68,118,.72);
+	--sky:rgba(96,170,255,.35);
+	--text:#f2f6ff;
+	--dim:#9db3d4;
+	--gold:#d4af37;
+	--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; min-height:100%; }
+body{
+	background:var(--deep);
+	color:var(--text);
+	font-family:var(--sans);
+	-webkit-font-smoothing:antialiased;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	padding:0 16px 48px;
+}
+/* The plate is its own fixed layer rather than the body's background, for two
+   reasons: background-attachment:fixed is not honoured on iOS, and the words
+   need something between them and the art. In the app the title sits in clear
+   water with a motif in each corner; on a page that scrolls, the corners move
+   under the text, so a scrim darkens the top and bottom where the ball, the
+   crowns, the star and the tent live. */
+body::before{
+	content:"";
+	position:fixed;
+	inset:0;
+	z-index:-1;
+	background:
+		linear-gradient(180deg, rgba(5,14,33,.82) 0%, rgba(5,14,33,.34) 26%, rgba(5,14,33,.34) 62%, rgba(5,14,33,.86) 100%),
+		url("../assets/bundle-plate.jpg") no-repeat center top;
+	background-size:auto, cover;
+}
+/* The plate is a phone-shaped picture. On anything wider it is let go of and
+   the colour underneath carries the page, rather than the art being blown up
+   until the star and the tent sit in the middle of the screen. */
+@media (min-width:760px){
+	body::before{ background:radial-gradient(900px 540px at 50% -8%, #123260 0%, var(--plate) 52%, var(--deep) 100%); }
+}
+header{ text-align:center; padding:40px 0 26px; }
+h1{
+	margin:0;
+	font-size:clamp(28px,7vw,40px);
+	font-weight:800;
+	letter-spacing:.01em;
+}
+header p{
+	margin:12px auto 0;
+	max-width:34rem;
+	color:var(--dim);
+	font-size:15px;
+	line-height:1.55;
+}
+.grid{
+	display:grid;
+	grid-template-columns:repeat(2,minmax(0,1fr));
+	gap:14px;
+	width:100%;
+	max-width:560px;
+}
+/* A card is the app's card: rounded, a translucent navy face, a thin sky edge
+   that brightens under the pointer, the tile above the name. */
+.card{
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:flex-start;
+	gap:6px;
+	padding:16px 12px 18px;
+	border:2px solid var(--sky);
+	border-radius:24px;
+	background:var(--surface);
+	color:inherit;
+	text-decoration:none;
+	transition:background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.card:hover,.card:focus-visible{
+	background:var(--surface-lit);
+	border-color:rgba(130,195,255,.75);
+	transform:translateY(-2px);
+	outline:none;
+}
+.card img{
+	width:clamp(84px,26vw,118px);
+	height:auto;
+	display:block;
+	margin-bottom:4px;
+}
+.card b{ font-size:16px; font-weight:800; }
+.card span{ color:var(--dim); font-size:12px; text-align:center; line-height:1.4; }
+footer{
+	margin-top:34px;
+	text-align:center;
+	color:var(--dim);
+	font-size:14px;
+	line-height:2.1;
+}
+footer a{ color:var(--dim); text-decoration:none; border-bottom:1px solid rgba(157,179,212,.3); }
+footer a:hover{ color:var(--text); border-bottom-color:var(--text); }
+/* Same pill the browser pages use for the store, so the one link that matters
+   looks the same wherever somebody meets it. */
+a.store{
+	display:inline-block;
+	background:var(--gold); color:#12100c;
+	border:0; border-radius:999px;
+	padding:9px 20px;
+	font-weight:700; letter-spacing:.02em;
+	text-decoration:none;
+}
+a.store:hover{ filter:brightness(1.08); border:0; }
+</style>
+<script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+<header>
+	<h1>Puzzles</h1>
+	<p>Four logic puzzles, one app. Pick one and play it here in the browser, or take all four with you.</p>
+</header>
+
+<main class="grid">
+	<a class="card" href="../play/hashi/">
+		<img src="../assets/hashi-tile.png" alt="" width="256" height="256" loading="lazy">
+		<b>Hashi</b>
+		<span>Join the islands</span>
+	</a>
+	<a class="card" href="../play/queens/">
+		<img src="../assets/queens-icon.png" alt="" width="256" height="256" loading="lazy">
+		<b>Queens</b>
+		<span>One per row, column and colour</span>
+	</a>
+	<a class="card" href="../play/star-battle/">
+		<img src="../assets/star-battle-icon.png" alt="" width="256" height="256" loading="lazy">
+		<b>Star Battle</b>
+		<span>Two stars a row</span>
+	</a>
+	<a class="card" href="../play/tents/">
+		<img src="../assets/tents-icon.png" alt="" width="256" height="256" loading="lazy">
+		<b>Tents</b>
+		<span>A tent for every tree</span>
+	</a>
+</main>
+
+<footer>
+	<a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dgames-hub">Get all four on Google Play</a>
+	<br>
+	<a href="../hashi/how-to-play.html">How to play Hashi</a> &middot; <a href="../privacy/hashi.html">Privacy</a> &middot; <a href="../">Anubis Productions</a>
+</footer>
+</body>
+</html>

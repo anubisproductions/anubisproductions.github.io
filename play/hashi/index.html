@@ -149,6 +149,12 @@ body{
    Nothing else is forwarded: the utm fields belong to this page and are read
    from here.
 
+   With no level, the frame is told game=hashi. The build behind this folder
+   is the whole bundle now and it opens on the picker when nobody says
+   otherwise; this address was handed out when the app was Hashi and nothing
+   else, so it still opens Hashi. The picker is one tap away inside the game
+   and is also a page of its own at /games/.
+
    The iframe is given no src in the markup on purpose. Setting it afterwards
    on an iframe that already has one starts a second load, and the build it
    would abandon is nine megabytes of wasm. */
@@ -156,9 +162,9 @@ body{
 	var f = document.getElementById("frame");
 	if (!f) { return; }
 	var m = location.search.match(/[?&]level=([A-Za-z]+-[0-9]+)(?:&|$)/);
-	f.src = "game/" + (m ? "?level=" + encodeURIComponent(m[1]) : "");
+	f.src = "game/?" + (m ? "level=" + encodeURIComponent(m[1]) : "game=hashi");
 })();
 </script>
-<p id="note">Hashi is made for a phone, so it plays as one here. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a> &middot; <a href="../../hashi/how-to-play.html">How to play</a> &middot; <a href="../../">Anubis Productions</a></p>
+<p id="note">Hashi is made for a phone, so it plays as one here. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a> &middot; <a href="../../hashi/how-to-play.html">How to play</a> &middot; <a href="../../games/">All four puzzles</a> &middot; <a href="../../">Anubis Productions</a></p>
 </body>
 </html>
