@@ -1,0 +1,250 @@
+/* Self-hosted so the site makes no third-party request at all. The app's claim is
+   that it cannot phone home; a page that calls Google for a font undercuts that, and
+   privacy directories check it. Cinzel and EB Garamond are both SIL OFL, so shipping
+   the files is allowed. Latin subset only, variable weights, 96 KB for all three. */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('fonts/cinzel-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('fonts/ebgaramond-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/ebgaramond-italic-latin.woff2') format('woff2');
+}
+
+/* Anubis Productions - Utilities line.
+   Sandstone ground, tomb-stone text, malachite accent. No pure black or white. */
+
+:root {
+  --ground:      #F5EDD8;   /* Linen */
+  --panel:       #EFE4C6;
+  --ink:         #3A342A;   /* Tomb Stone */
+  --ink-soft:    #6B6252;
+  --accent:      #1F7A4D;   /* Malachite */
+  --rule:        #D4AF37;   /* Pharaoh Gold */
+  --hair:        #D8C89C;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:   #23201A;
+    --panel:    #2C281F;
+    --ink:      #EDE3CA;
+    --ink-soft: #A99E85;
+    --accent:   #46B07C;
+    --rule:     #D4AF37;
+    --hair:     #443E31;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:   #23201A;
+  --panel:    #2C281F;
+  --ink:      #EDE3CA;
+  --ink-soft: #A99E85;
+  --accent:   #46B07C;
+  --rule:     #D4AF37;
+  --hair:     #443E31;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  max-width: 46rem;           /* ~65 characters of running text */
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 5rem;
+}
+
+header.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 2px solid var(--rule);
+}
+
+.eyebrow {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.28rem;
+  margin: 2.75rem 0 0.75rem;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+p { margin: 0 0 1rem; }
+
+.dateline {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 2px solid var(--rule); outline-offset: 3px; border-radius: 2px; }
+
+ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+li { margin-bottom: 0.5rem; }
+
+strong { font-weight: 600; }
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--panel);
+  padding: 0.12em 0.36em;
+  border-radius: 3px;
+}
+
+.claim {
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  padding: 1.1rem 1.25rem;
+  margin: 1.75rem 0;
+}
+.claim p:last-child { margin-bottom: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0 1.5rem;
+  font-size: 0.92rem;
+}
+.scroll { overflow-x: auto; }
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--hair);
+}
+th {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hair);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+/* Download row. The primary action is the store; the direct APK sits beside it rather than
+   below, because for this audience the verifiable download is not a lesser option. */
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.1rem 0 0.9rem;
+}
+.get a {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--accent);
+}
+.get a.primary {
+  background: var(--accent);
+  color: var(--ground);
+}
+.get a:hover { border-color: var(--rule); }
+.get a.primary:hover { background: var(--rule); color: var(--ink); }
+
+.fineprint { color: var(--ink-soft); font-size: 0.94rem; }
+
+pre {
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+  padding: 0.7rem 0.9rem;
+  overflow-x: auto;
+}
+pre code { font-size: 0.9rem; }
+
+/* --- Device screenshots ------------------------------------------------- */
+/* Real captures, resized only. Width is capped so a phone screenshot never
+   dominates a reading column, and the aspect ratio is declared so the text
+   below does not jump while the image loads. */
+figure.shot {
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+}
+figure.shot img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  aspect-ratio: 640 / 1386;
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  background: var(--panel);
+}
+figure.shot figcaption {
+  font-size: .9rem;
+  color: var(--ink-soft);
+  text-align: center;
+  max-width: 38ch;
+  line-height: 1.45;
+}
+.shot-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin: 2rem 0;
+}
+.shot-pair figure.shot { margin: 0; flex: 1 1 240px; max-width: 300px; }
