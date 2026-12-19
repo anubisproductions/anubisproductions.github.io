@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="X5XNiFXGBZVFxzrufDJPLl8u-9448h1SgNMtmITYtWI">
-<title>Anubis Productions: Hashi, the bridges puzzle</title>
-<meta name="description" content="Hashi, the Japanese bridges puzzle, free on Android and playable in your browser. Four sizes, a daily puzzle, a weekly tournament, and never a guess.">
+<title>Anubis Productions: puzzles and apps for Android</title>
+<meta name="description" content="Anubis Productions builds puzzle games and small useful apps for Android. Four logic puzzles in one free app, and Data Saver, which shows what each app spent and blocks the expensive ones.">
 <link rel="canonical" href="https://anubisproductions.github.io/">
 <link rel="icon" sizes="32x32" href="assets/anubis-icon-32.png">
 <link rel="icon" sizes="256x256" href="assets/anubis-icon-256.png">
@@ -16,37 +16,34 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anubis Productions">
 <meta property="og:url" content="https://anubisproductions.github.io/">
-<meta property="og:title" content="Hashi: the Japanese bridges puzzle">
-<meta property="og:description" content="Join the islands with bridges. Free on Android, and playable right now in your browser, with no install and no account.">
-<meta property="og:image" content="https://anubisproductions.github.io/assets/hashi-share.png">
+<meta property="og:title" content="Anubis Productions: puzzles and apps for Android">
+<meta property="og:description" content="Puzzle games and small useful apps for Android. Free, offline, and built in Cairo.">
+<meta property="og:image" content="https://anubisproductions.github.io/assets/bundle-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hashi: Bridges &amp; Islands, the Japanese logic puzzle">
+<meta property="og:image:alt" content="Anubis Productions">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hashi: the Japanese bridges puzzle">
-<meta name="twitter:description" content="Join the islands with bridges. Free on Android, and playable right now in your browser.">
-<meta name="twitter:image" content="https://anubisproductions.github.io/assets/hashi-share.png">
+<meta name="twitter:title" content="Anubis Productions: puzzles and apps for Android">
+<meta name="twitter:description" content="Puzzle games and small useful apps for Android. Free, offline, and built in Cairo.">
+<meta name="twitter:image" content="https://anubisproductions.github.io/assets/bundle-share.png">
 
+<!-- The home page is the studio now, not one game, so it describes the
+     organisation and leaves each section's own page to carry its app schema.
+     Two SoftwareApplication blocks on one page compete for the same rich
+     result and Search picks one of them, which is worse than neither. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Hashi: Bridges & Islands",
-  "alternateName": ["Hashi", "Hashiwokakero", "Bridges"],
-  "applicationCategory": "GameApplication",
-  "applicationSubCategory": "Puzzle",
-  "operatingSystem": "Android 7.0 and later",
+  "@type": "Organization",
+  "name": "Anubis Productions",
   "url": "https://anubisproductions.github.io/",
-  "installUrl": "https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Drich-result",
-  "image": "https://anubisproductions.github.io/assets/hashi-share.png",
-  "description": "Hashi, also called Hashiwokakero or Bridges, is a Japanese logic puzzle. Every island carries a number; draw bridges between them until each island has exactly as many bridges as its number says, no two bridges cross, and the whole board is one network.",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Organization", "name": "Anubis Productions" }
+  "logo": "https://anubisproductions.github.io/assets/anubis-logo-shield.png",
+  "description": "Anubis Productions builds puzzle games and small useful apps for Android.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+  "email": "anubisproductionsmarketing@gmail.com"
 }
 </script>
 
-<!-- Measurement. Consent defaults to denied inside this file; see the
-     privacy policy for what it records. -->
 <!-- Installable from any page: the manifest is scoped to the whole site and
      starts the game, so somebody reading the rules can keep it without first
      finding their way to the board. -->
@@ -54,9 +51,8 @@
 <meta name="theme-color" content="#12100c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hashi">
+<meta name="apple-mobile-web-app-title" content="Anubis">
 <link rel="apple-touch-icon" href="/assets/hashi-icon-192.png">
-<script src="/assets/install.js"></script>
 <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
@@ -65,37 +61,38 @@
 <header>
 	<img src="assets/anubis-logo-shield.png" alt="Anubis Productions">
 	<h1>Anubis Productions</h1>
-	<p class="tagline">Puzzle games for Android.</p>
+	<p class="tagline">Puzzle games and small useful apps for Android.</p>
 </header>
 
 <main>
-	<h2>Hashi</h2>
-	<div class="apps one">
+	<p>Two kinds of thing, and both of them work with the plane on. Nothing
+	here needs an account, and nothing here needs a connection to do the job
+	it was installed for.</p>
+
+	<div class="apps">
 
 		<div class="app">
-			<img src="assets/hashi-icon.png" alt="">
+			<img src="assets/anubis-icon-256.png" alt="">
 			<div>
-				<h3>Hashi: Bridges<span class="badge live">On Google Play</span></h3>
-				<p>The Japanese logic puzzle, also called Hashiwokakero or simply
-				Bridges. Join the islands with bridges until every island has the
-				number it asks for and the whole board is one network. Four sizes from
-				7×7 to 15×15, a hundred levels each to learn on, then Hard and Expert
-				that never run out, plus a daily puzzle and a weekly tournament. Hints
-				when you want them, a check when you are stuck, and nineteen languages.</p>
-				<p>Never a guess: every board is generated with exactly one solution
-				and then checked to be solvable by reasoning alone. Plays with no
-				connection.</p>
-				<p>Free to play, paid for by ads. Your progress follows you to a new
-				phone.</p>
-				<p>Nothing to install to try it: the browser version plays on a phone
-				or a desktop, and can be kept on your home screen without going near a
-				store.</p>
+				<h3><a href="/puzzles/">Puzzles</a><span class="badge live">On Google Play</span></h3>
+				<p>Hashi, Queens, Star Battle and Tents, in one free app. Every board
+				is generated with exactly one answer and then checked to be solvable
+				by reasoning alone, so none of them ever asks you to guess.</p>
 				<div class="links">
-					<a class="cta secondary" href="play/hashi/">▶ Play in your browser</a>
-					<button type="button" class="cta secondary" data-install hidden>Add to home screen</button>
-					<a class="cta" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dhomepage">Get it on Google Play</a>
-					<a href="hashi/how-to-play.html">How to play</a>
-					<a href="privacy/hashi.html">Privacy policy</a>
+					<a class="cta" href="/puzzles/">See the four puzzles</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="app">
+			<img src="assets/data-saver-icon.png" alt="">
+			<div>
+				<h3><a href="/apps/">Apps</a><span class="badge live">On Google Play</span></h3>
+				<p>Small tools that do one thing. Data Saver shows what every app on
+				your phone spent, foreground and background, and blocks the expensive
+				ones per network from the same row.</p>
+				<div class="links">
+					<a class="cta" href="/apps/">See the apps</a>
 				</div>
 			</div>
 		</div>
