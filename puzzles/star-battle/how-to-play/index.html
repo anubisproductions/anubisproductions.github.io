@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play Star Battle: rules and solving techniques</title>
+<meta name="description" content="The rules of Star Battle, also published as Two Not Touch, and the five techniques that solve every board without guessing.">
+<link rel="canonical" href="https://anubisproductions.github.io/puzzles/star-battle/how-to-play/">
+<link rel="icon" sizes="32x32" href="/assets/anubis-icon-32.png">
+<link rel="icon" sizes="256x256" href="/assets/anubis-icon-256.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anubis Productions">
+<meta property="og:url" content="https://anubisproductions.github.io/puzzles/star-battle/how-to-play/">
+<meta property="og:title" content="How to play Star Battle: rules and solving techniques">
+<meta property="og:description" content="The rules of Star Battle, also published as Two Not Touch, and the five techniques that solve every board without guessing.">
+<meta property="og:image" content="https://anubisproductions.github.io/assets/star-battle-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to play Star Battle: rules and solving techniques">
+<meta name="twitter:description" content="The rules of Star Battle, also published as Two Not Touch, and the five techniques that solve every board without guessing.">
+<meta name="twitter:image" content="https://anubisproductions.github.io/assets/star-battle-share.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#12100c">
+<link rel="apple-touch-icon" href="/assets/star-battle-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to play Star Battle: rules and solving techniques",
+  "description": "The rules of Star Battle, also published as Two Not Touch, and the five techniques that solve every board without guessing.",
+  "image": "https://anubisproductions.github.io/assets/star-battle-share.png",
+  "author": { "@type": "Organization", "name": "Anubis Productions" },
+  "publisher": { "@type": "Organization", "name": "Anubis Productions" },
+  "mainEntityOfPage": "https://anubisproductions.github.io/puzzles/star-battle/how-to-play/"
+}
+</script>
+<script src="/assets/install.js"></script>
+<script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+<div class="wrap doc">
+
+<header>
+	<img src="/assets/star-battle-icon.png" alt="" width="96" height="96">
+	<h1>How to play Star Battle</h1>
+	<p class="tagline">The rules, then the techniques that solve any board.</p>
+</header>
+
+<main>
+	<p class="meta">One of the four puzzles in
+	<a href="/puzzles/">Anubis Puzzles</a>, free on Google Play.</p>
+
+	<p><strong>Star Battle</strong> is played on a grid split into regions, and it is also published as <strong>Two Not Touch</strong>. Every row, every column and every region holds exactly two stars, and no two stars may touch, not even at a corner.</p>
+
+	<p>It is Queens with the volume up. The second star is not a small change: a single queen in a row tells you where it is, while two stars in a row tell you where they are not, and almost all of the work moves from placing to eliminating.</p>
+
+	<h2>The rules</h2>
+	<ul>
+		<li>Every row, every column and every colour holds exactly two stars.</li>
+		<li>No two stars may touch, not even corner to corner.</li>
+		<li>Tap a square to cross it off, again for a star, and again to clear it.</li>
+		<li>Drag across squares to cross off several at once.</li>
+	</ul>
+
+	<h2>You never have to guess</h2>
+	<p>Every board in the app is generated with exactly one answer and then
+	handed to a solver that is only allowed to reason. Any board that solver
+	cannot finish is thrown away, so there is never a point where the only way
+	on is to try something and see. What follows is what that solver does, in
+	the order it does it, and it is the same reasoning the hint quotes at you
+	when you are stuck.</p>
+
+	<h3>1. The unit that is full</h3>
+	<p>Two stars in a row, and the rest of the row is dead. Two in a region, and the region is spent. Worth running after every single placement, because a region finishing is what frees the rows crossing it.</p>
+
+	<h3>2. Touching</h3>
+	<p>A star kills its eight neighbours. It bites harder here than in Queens, because the second star of a row has to clear the first one, so two stars in one row are always separated by at least one empty column. A row with only three live squares in a line has its stars at the two ends.</p>
+
+	<h3>3. The squares that are left</h3>
+	<p>A unit needing two stars with exactly two live squares takes both. One needing two with three live squares in a row takes the ends. Counting live squares against stars still owed is the whole game, and it is why crossing off is worth more than placing.</p>
+
+	<h3>4. The region that is boxed in</h3>
+	<p>A region lying entirely within two rows uses both of those rows' stars, so the rest of those rows is dead. Two regions sharing the same two rows fill them between them. This generalises: any n regions confined to n rows own those rows completely. Nothing else opens a hard Star Battle board as reliably.</p>
+
+	<h3>5. The square that leaves nowhere</h3>
+	<p>Try a star in your head. If it leaves a row, a column or a region unable to reach two stars, it was wrong. The mirror again: if ruling a square out is what leaves a unit short, the star belongs there. Every board in the app is checked to be reachable this way, so the move you cannot find is never behind a guess.</p>
+
+	<h2>A way to work</h2>
+	<ul>
+		<li>Count what each unit still owes, not what it has. Two stars owed and four squares live is a different board from two owed and two live, and the second one is a move.</li>
+		<li>Start where the regions are small or oddly shaped. A region squeezed into one corner is doing more work than a sprawling one.</li>
+		<li>Lay crosses in runs with a drag. On an eleven by eleven board the crossing off is most of the puzzle.</li>
+	</ul>
+
+	<h2>Common mistakes</h2>
+	<ul>
+		<li><strong>Treating it as Queens with two.</strong> The no-touching rule plus two stars means a row can hold its pair only in certain shapes, and that is extra information Queens never gives you.</li>
+		<li><strong>Stopping at one star in a region.</strong> Easy to place one and move on, and the board will not complain until much later.</li>
+		<li><strong>Ignoring columns.</strong> Rows and regions are visible, columns are not, and they are the constraint that usually breaks a stuck board.</li>
+	</ul>
+
+	<h2>Play it</h2>
+	<p>Star Battle is one of the four puzzles in Anubis Puzzles, free on Android.
+	Four sizes, 8×8 up to 11×11. A hundred levels each on Easy and Medium to learn on, then Hard
+	and Expert that do not run out, a daily challenge and a weekly tournament.
+	It plays with no connection, in nineteen languages, and it is free, paid
+	for by ads.</p>
+
+	<p class="links">
+		<a class="cta" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dhowto-star-battle">Get it on Google Play</a>
+	</p>
+
+	<h2>The other three</h2>
+	<p class="links">
+		<a href="/puzzles/hashi/">Hashi</a> &middot;
+		<a href="/puzzles/queens/">Queens</a> &middot;
+		<a href="/puzzles/tents/">Tents</a>
+	</p>
+
+	<a class="back" href="/puzzles/star-battle/">&larr; Star Battle</a>
+</main>
+
+<footer>
+	&copy; 2026 Anubis Productions &middot; Cairo, Egypt
+</footer>
+
+</div>
+</body>
+</html>

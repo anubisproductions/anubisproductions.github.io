@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play Queens: rules and solving techniques</title>
+<meta name="description" content="The rules of Queens, the puzzle of one queen a row, a column and a colour, and the five techniques that solve every board without guessing.">
+<link rel="canonical" href="https://anubisproductions.github.io/puzzles/queens/how-to-play/">
+<link rel="icon" sizes="32x32" href="/assets/anubis-icon-32.png">
+<link rel="icon" sizes="256x256" href="/assets/anubis-icon-256.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anubis Productions">
+<meta property="og:url" content="https://anubisproductions.github.io/puzzles/queens/how-to-play/">
+<meta property="og:title" content="How to play Queens: rules and solving techniques">
+<meta property="og:description" content="The rules of Queens, the puzzle of one queen a row, a column and a colour, and the five techniques that solve every board without guessing.">
+<meta property="og:image" content="https://anubisproductions.github.io/assets/queens-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to play Queens: rules and solving techniques">
+<meta name="twitter:description" content="The rules of Queens, the puzzle of one queen a row, a column and a colour, and the five techniques that solve every board without guessing.">
+<meta name="twitter:image" content="https://anubisproductions.github.io/assets/queens-share.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#12100c">
+<link rel="apple-touch-icon" href="/assets/queens-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to play Queens: rules and solving techniques",
+  "description": "The rules of Queens, the puzzle of one queen a row, a column and a colour, and the five techniques that solve every board without guessing.",
+  "image": "https://anubisproductions.github.io/assets/queens-share.png",
+  "author": { "@type": "Organization", "name": "Anubis Productions" },
+  "publisher": { "@type": "Organization", "name": "Anubis Productions" },
+  "mainEntityOfPage": "https://anubisproductions.github.io/puzzles/queens/how-to-play/"
+}
+</script>
+<script src="/assets/install.js"></script>
+<script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+<div class="wrap doc">
+
+<header>
+	<img src="/assets/queens-icon.png" alt="" width="96" height="96">
+	<h1>How to play Queens</h1>
+	<p class="tagline">The rules, then the techniques that solve any board.</p>
+</header>
+
+<main>
+	<p class="meta">One of the four puzzles in
+	<a href="/puzzles/">Anubis Puzzles</a>, free on Google Play.</p>
+
+	<p><strong>Queens</strong> is a logic puzzle on a square grid that has been divided into coloured regions, one region for every row. You place a queen in every row, every column and every colour, and no two queens may touch, not even at a corner.</p>
+
+	<p>It descends from the eight queens problem, set in 1848, where eight chess queens have to share a board without attacking each other. The colours are what turn it from a puzzle with many answers into one with exactly one, and they are what make it solvable by reasoning rather than by search.</p>
+
+	<h2>The rules</h2>
+	<ul>
+		<li>Every row, every column and every colour holds exactly one queen.</li>
+		<li>No two queens may touch, not even corner to corner.</li>
+		<li>Tap a square to cross it off, again for a queen, and again to clear it.</li>
+		<li>Drag across squares to cross off several at once.</li>
+	</ul>
+
+	<h2>You never have to guess</h2>
+	<p>Every board in the app is generated with exactly one answer and then
+	handed to a solver that is only allowed to reason. Any board that solver
+	cannot finish is thrown away, so there is never a point where the only way
+	on is to try something and see. What follows is what that solver does, in
+	the order it does it, and it is the same reasoning the hint quotes at you
+	when you are stuck.</p>
+
+	<h3>1. The unit that is full</h3>
+	<p>A queen fills three things at once: its row, its column and its colour. The moment it goes down, every other square in all three is dead. This is the cheapest move on the board and the one worth making exhaustively before anything cleverer. The app says <em>already has its queen</em> when it is using this.</p>
+
+	<h3>2. Touching</h3>
+	<p>A queen also kills its eight neighbours, the four diagonals included. The diagonals are the ones people miss, because every other rule in the puzzle runs in straight lines. Two queens in rows that are next to each other can never sit in columns that are next to each other, which is a strong constraint once you start reading it that way.</p>
+
+	<h3>3. The only square left</h3>
+	<p>When a row, a column or a colour has exactly one square still uncrossed, that is where its queen goes. Obvious on its own, and the engine of everything else: each new queen triggers another round of crossings, which empties another unit, which places another queen. Most easy boards are nothing but this, run to the end.</p>
+
+	<h3>4. The colour that is boxed in</h3>
+	<p>If every square of one colour lies in a single row, then that row's queen must be the colour's queen, so the rest of the row can be crossed off even though you do not yet know which square it is. The same works for a column, and in reverse: if a row's remaining squares are all one colour, that colour is spent on this row and its squares elsewhere are dead. Two colours confined to the same two rows take both of those rows, and so on upward. This is the technique that opens hard boards.</p>
+
+	<h3>5. The square that leaves nowhere</h3>
+	<p>Put a queen somewhere in your head and follow it. If it leaves some other row, column or colour with no square at all, it was wrong, and the square can be crossed off for good. The mirror of it is just as useful: if leaving a square <em>empty</em> is what leaves another unit with nowhere to go, then the queen belongs there. Every board in the app is checked to be solvable without going deeper than this.</p>
+
+	<h2>A way to work</h2>
+	<ul>
+		<li>Cross off before you place. A queen you place in the wrong square spreads its error across three units and is slow to unpick; a square you cross off wrongly is usually caught within a move or two.</li>
+		<li>Work the smallest colour first. A region of three squares constrains the board far harder than a region of twelve, and it is where the forced moves are.</li>
+		<li>Drag to cross off a whole run at once rather than tapping square by square. Most of the work in Queens is crossing off, and the drag is there because of it.</li>
+	</ul>
+
+	<h2>Common mistakes</h2>
+	<ul>
+		<li><strong>Forgetting the diagonals.</strong> Far and away the most common. One queen forbids all eight neighbours, not the four.</li>
+		<li><strong>Counting rows and columns but not colours.</strong> The third constraint is the one that makes the answer unique, and it is the one that gets dropped.</li>
+		<li><strong>Guessing on a hard board.</strong> You never need to. If you cannot see the move, there is one you have not looked for, and the hint will name the rule that decides it.</li>
+	</ul>
+
+	<h2>Play it</h2>
+	<p>Queens is one of the four puzzles in Anubis Puzzles, free on Android.
+	Four sizes, 7×7 up to 10×10. A hundred levels each on Easy and Medium to learn on, then Hard
+	and Expert that do not run out, a daily challenge and a weekly tournament.
+	It plays with no connection, in nineteen languages, and it is free, paid
+	for by ads.</p>
+
+	<p class="links">
+		<a class="cta" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dhowto-queens">Get it on Google Play</a>
+	</p>
+
+	<h2>The other three</h2>
+	<p class="links">
+		<a href="/puzzles/hashi/">Hashi</a> &middot;
+		<a href="/puzzles/star-battle/">Star Battle</a> &middot;
+		<a href="/puzzles/tents/">Tents</a>
+	</p>
+
+	<a class="back" href="/puzzles/queens/">&larr; Queens</a>
+</main>
+
+<footer>
+	&copy; 2026 Anubis Productions &middot; Cairo, Egypt
+</footer>
+
+</div>
+</body>
+</html>

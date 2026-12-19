@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play Tents: rules and solving techniques</title>
+<meta name="description" content="The rules of Tents and Trees, and the six techniques that solve every board without guessing.">
+<link rel="canonical" href="https://anubisproductions.github.io/puzzles/tents/how-to-play/">
+<link rel="icon" sizes="32x32" href="/assets/anubis-icon-32.png">
+<link rel="icon" sizes="256x256" href="/assets/anubis-icon-256.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anubis Productions">
+<meta property="og:url" content="https://anubisproductions.github.io/puzzles/tents/how-to-play/">
+<meta property="og:title" content="How to play Tents: rules and solving techniques">
+<meta property="og:description" content="The rules of Tents and Trees, and the six techniques that solve every board without guessing.">
+<meta property="og:image" content="https://anubisproductions.github.io/assets/tents-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to play Tents: rules and solving techniques">
+<meta name="twitter:description" content="The rules of Tents and Trees, and the six techniques that solve every board without guessing.">
+<meta name="twitter:image" content="https://anubisproductions.github.io/assets/tents-share.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#12100c">
+<link rel="apple-touch-icon" href="/assets/tents-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to play Tents: rules and solving techniques",
+  "description": "The rules of Tents and Trees, and the six techniques that solve every board without guessing.",
+  "image": "https://anubisproductions.github.io/assets/tents-share.png",
+  "author": { "@type": "Organization", "name": "Anubis Productions" },
+  "publisher": { "@type": "Organization", "name": "Anubis Productions" },
+  "mainEntityOfPage": "https://anubisproductions.github.io/puzzles/tents/how-to-play/"
+}
+</script>
+<script src="/assets/install.js"></script>
+<script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+<div class="wrap doc">
+
+<header>
+	<img src="/assets/tents-icon.png" alt="" width="96" height="96">
+	<h1>How to play Tents</h1>
+	<p class="tagline">The rules, then the techniques that solve any board.</p>
+</header>
+
+<main>
+	<p class="meta">One of the four puzzles in
+	<a href="/puzzles/">Anubis Puzzles</a>, free on Google Play.</p>
+
+	<p><strong>Tents</strong>, in full <strong>Tents and Trees</strong>, is a logic puzzle on a grid with trees scattered over it. You pitch one tent beside every tree, up, down, left or right but never diagonally, no two tents may touch even at a corner, and the numbers down the side and along the bottom say how many tents each row and column holds.</p>
+
+	<p>The pairing is what people get wrong: it is one tent per tree, matched one to one. A tent next to two trees still only pairs with one of them, and the other tree still needs a tent of its own.</p>
+
+	<h2>The rules</h2>
+	<ul>
+		<li>Every tree has exactly one tent beside it, up, down, left or right.</li>
+		<li>No two tents may touch, not even corner to corner.</li>
+		<li>The numbers say how many tents that row or column holds.</li>
+		<li>Tap a square for grass, again for a tent, and again to clear it. Drag to lay grass across several.</li>
+	</ul>
+
+	<h2>You never have to guess</h2>
+	<p>Every board in the app is generated with exactly one answer and then
+	handed to a solver that is only allowed to reason. Any board that solver
+	cannot finish is thrown away, so there is never a point where the only way
+	on is to try something and see. What follows is what that solver does, in
+	the order it does it, and it is the same reasoning the hint quotes at you
+	when you are stuck.</p>
+
+	<h3>1. Grass where no tree can reach</h3>
+	<p>Any square with no tree directly above, below, left or right of it can never hold a tent. Sweeping those to grass at the very start costs nothing and usually clears a third of the board. Do it before anything else.</p>
+
+	<h3>2. The line that is full</h3>
+	<p>A row whose number is already met gets grass in every remaining square, and so does a row numbered zero, which is met before you start. Both are free and both are easy to walk past.</p>
+
+	<h3>3. Touching</h3>
+	<p>A tent puts grass on all eight neighbours. Combined with the line counts this is where most of the board falls: a tent near the top of a column often settles the square below it in two other lines at once.</p>
+
+	<h3>4. The tree with one place left</h3>
+	<p>When three of a tree's four sides are grass, the tent goes on the fourth. Re-check every tree next to a square you have just grassed, because this is the move that chains.</p>
+
+	<h3>5. The count that fills a line</h3>
+	<p>A row owing three tents with exactly three live squares takes all three. The same in reverse: a row owing one with its live squares all adjacent means whichever one it is, their shared neighbours in the crossing columns can be grassed.</p>
+
+	<h3>6. Pairing</h3>
+	<p>Tents and trees match one to one, so count them in a region of the board, not just in a line. Two trees that can only reach the same two squares use both of those squares, and no third tree may touch them. A board that looks finished and is not usually fails here: the tents are in the right lines and one tree has been left with nobody.</p>
+
+	<h2>A way to work</h2>
+	<ul>
+		<li>Grass first, tents second, always. The grass is free information and the tents follow from it.</li>
+		<li>Work the extremes: a zero row, a row whose number equals its live squares, a tree in a corner with only two sides.</li>
+		<li>After every tent, look at the two lines it sits in and at every tree it touches. That is where the next move is.</li>
+	</ul>
+
+	<h2>Common mistakes</h2>
+	<ul>
+		<li><strong>Pairing a tent with two trees.</strong> The commonest way to fill a board correctly by the numbers and still be wrong.</li>
+		<li><strong>Counting a tent diagonal to a tree.</strong> Tents pair orthogonally. Diagonal only matters for the no-touching rule.</li>
+		<li><strong>Trusting the row counts alone.</strong> Every number can be satisfied and the board still be unsolved, because the pairing is a separate condition.</li>
+	</ul>
+
+	<h2>Play it</h2>
+	<p>Tents is one of the four puzzles in Anubis Puzzles, free on Android.
+	Four sizes, 8×8 up to 12×12. A hundred levels each on Easy and Medium to learn on, then Hard
+	and Expert that do not run out, a daily challenge and a weekly tournament.
+	It plays with no connection, in nineteen languages, and it is free, paid
+	for by ads.</p>
+
+	<p class="links">
+		<a class="cta" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dhowto-tents">Get it on Google Play</a>
+	</p>
+
+	<h2>The other three</h2>
+	<p class="links">
+		<a href="/puzzles/hashi/">Hashi</a> &middot;
+		<a href="/puzzles/queens/">Queens</a> &middot;
+		<a href="/puzzles/star-battle/">Star Battle</a>
+	</p>
+
+	<a class="back" href="/puzzles/tents/">&larr; Tents</a>
+</main>
+
+<footer>
+	&copy; 2026 Anubis Productions &middot; Cairo, Egypt
+</footer>
+
+</div>
+</body>
+</html>

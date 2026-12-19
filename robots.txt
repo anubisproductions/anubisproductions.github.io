@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://anubisproductions.github.io/sitemap.xml
+Sitemap: https://anubisproductions.github.io/data-saver-usage-blocker/sitemap.xml
