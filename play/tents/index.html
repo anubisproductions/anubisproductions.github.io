@@ -150,7 +150,11 @@ body{
 (function () {
 	var f = document.getElementById("frame");
 	if (!f) { return; }
-	f.src = "../hashi/game/?game=tents";
+	/* A board somebody set by hand travels whole in the address, so
+	   this one parameter is forwarded to the engine. Only this one:
+	   the utm fields still belong to this page and are read here. */
+	var shared = new URLSearchParams(location.search).get("set");
+	f.src = "../hashi/game/?game=tents" + (shared ? "&set=" + encodeURIComponent(shared) : "");
 })();
 </script>
 <p id="note">Tents is made for a phone, so it plays as one here. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dtents">Get it on Google Play</a> &middot; <a href="../../games/">All four puzzles</a> &middot; <a href="../../">Anubis Productions</a></p>

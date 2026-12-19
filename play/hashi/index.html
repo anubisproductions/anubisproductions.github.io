@@ -162,7 +162,13 @@ body{
 	var f = document.getElementById("frame");
 	if (!f) { return; }
 	var m = location.search.match(/[?&]level=([A-Za-z]+-[0-9]+)(?:&|$)/);
-	f.src = "game/?" + (m ? "level=" + encodeURIComponent(m[1]) : "game=hashi");
+	/* A board somebody set by hand travels whole in the address, so
+	   this one parameter is forwarded to the engine. Only this one:
+	   the utm fields still belong to this page and are read here. */
+	var shared = new URLSearchParams(location.search).get("set");
+	f.src = "game/?" + (shared
+		? "game=hashi&set=" + encodeURIComponent(shared)
+		: (m ? "level=" + encodeURIComponent(m[1]) : "game=hashi"));
 })();
 </script>
 <p id="note">Hashi is made for a phone, so it plays as one here. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a> &middot; <a href="../../hashi/how-to-play.html">How to play</a> &middot; <a href="../../games/">All four puzzles</a> &middot; <a href="../../">Anubis Productions</a></p>
