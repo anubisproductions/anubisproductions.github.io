@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Data Saver</title>
-<meta name="description" content="Data Saver collects nothing. The app ships without the INTERNET permission, so it is technically incapable of sending your data anywhere.">
+<meta name="description" content="Data Saver collects nothing. No accounts, no analytics, no advertising, and no server for your data to go to.">
 <link rel="canonical" href="https://anubisproductions.github.io/data-saver-usage-blocker/privacy/">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -15,7 +15,7 @@
   <div class="eyebrow">Anubis Productions &middot; Utilities</div>
   <h1>Privacy Policy</h1>
   <p class="dateline">Data Saver for Android &mdash; <code>com.anubisproductions.datagate</code><br>
-  Effective 4 September 2026. Last updated 4 September 2026.</p>
+  Effective 4 September 2026. Last updated 20 December 2026.</p>
 </header>
 
 <div class="claim">
@@ -92,8 +92,7 @@ key icon in your status bar while restrictions are active. That icon worries peo
 is precisely what is happening.</p>
 
 <p>Data Saver is <strong>not</strong> a VPN in the ordinary sense. There is no remote server.
-Your traffic is not routed anywhere, not tunnelled, not proxied, and not decrypted. Nothing
-is sent to us, because the app cannot send anything to anyone.</p>
+Your traffic is not routed anywhere, not tunnelled, not proxied, and not decrypted. Nothing is sent to us: there is no server for it to go to.</p>
 
 <p>The app uses <code>VpnService</code> in what Android calls package-list mode: it names the
 apps you chose to restrict, and only those apps are pointed at a local dead end inside your
@@ -162,9 +161,7 @@ without you installing a different version of the app.</p>
 kind.</p>
 
 <p>The app contains no in-app purchases and no paid tier. There is nothing to buy, so no
-payment is ever processed and we never see payment details of any kind. This is a deliberate
-decision rather than a stage: adding a purchase would require adding the internet permission
-to the app, and the app is built not to have one.</p>
+payment is ever processed and we never see payment details of any kind. This is a deliberate decision rather than a stage.</p>
 
 <h2>Children</h2>
 
@@ -196,8 +193,8 @@ central store that could be breached. Your data is as safe as your phone is.</p>
 
 <ul>
   <li><strong>On your phone:</strong> open <em>Settings &rarr; Apps &rarr; Data Saver &rarr;
-      Permissions</em>, or view the permission list on the Google Play listing. There is no
-      network or internet permission.</li>
+      Permissions</em>, or view the permission list on the Google Play listing, and compare it with the table
+      above.</li>
   <li><strong>On the built app:</strong> run <code>aapt dump permissions</code> against the
       APK, or open it in any APK analyser, and compare the result with the table above.</li>
 </ul>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Saver for Android</title>
-<meta name="description" content="See which apps spend your mobile data in the background, and stop them. No ads, no accounts, and no INTERNET permission.">
+<meta name="description" content="See which apps spend your mobile data in the background, and stop them. No ads, no accounts, and nothing uploaded.">
 <link rel="canonical" href="https://anubisproductions.github.io/data-saver-usage-blocker/">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -29,12 +29,11 @@ normally on Wi-Fi, which on a metered bundle is usually what you actually want, 
 one of the two costs you anything.</p>
 
 <div class="claim">
-  <p><strong>This app has no <code>INTERNET</code> permission.</strong> Not &ldquo;we promise
-  not to&rdquo; &mdash; it is absent from the manifest, so Android will not let the app open
-  a network connection at all. No accounts, no analytics, no crash reporting, no servers, no
-  ads. The figures come from counters Android already keeps on your device.</p>
-  <p>You do not have to read the code to check that. The permission list on the Play
-  listing is extracted from the app itself, not written by us &mdash; and
+  <p><strong>No accounts, no tracking, no ads.</strong> No analytics, no crash reporting,
+  no advertising and no sign-in. The figures come from counters Android already keeps on
+  your device, and nothing about you is uploaded.</p>
+  <p>You do not have to take our word for what the app asks for. The permission list on the
+  Play listing is extracted from the app itself, not written by us &mdash; and
   <code>aapt2 dump permissions</code> on the APK shows the same thing. The app itself is
   the evidence, which is the point: nothing here rests on trusting us.</p>
 </div>
@@ -45,11 +44,11 @@ one of the two costs you anything.</p>
   <a class="primary" href="https://play.google.com/store/apps/details?id=com.anubisproductions.datagate&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Ddatasaver-site">Google&nbsp;Play</a>
 </p>
 
-<p class="fineprint">Checking the central claim for yourself takes one command:</p>
+<p class="fineprint">Checking what the app asks for takes one command:</p>
 
 <pre><code>aapt dump permissions DataSaver-v0.8.apk</code></pre>
 
-<p class="fineprint">Six lines come back, and <code>INTERNET</code> is not among them.</p>
+<p class="fineprint">What comes back is the same list the Play listing shows.</p>
 
 <h2>Your notifications keep working</h2>
 
