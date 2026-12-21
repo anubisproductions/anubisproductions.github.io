@@ -92,6 +92,13 @@
 		});
 	}, true);
 
+	/* A hop page asks nobody. /on-android/ and its kind exist to count a
+	   click and forward, and they are gone before a strip at the bottom of
+	   the screen could be read, let alone answered. They stay cookieless
+	   unless the visitor granted consent on a real page earlier, which the
+	   stored value above already honours. */
+	if (window.ANUBIS_HOP) { return; }
+
 	if (stored) { return; }
 
 	function remember(value) {
