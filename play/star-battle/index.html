@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Play Star Battle online free: two stars a row, a column and a cage</title>
+<title>Play Star Battle online free: two stars a row and a column</title>
 <meta name="description" content="Put two stars in every row, every column and every cage, with no two stars touching. Free in your browser, no install, no account.">
 <link rel="canonical" href="https://anubisproductions.github.io/play/star-battle/">
 <link rel="icon" href="../../assets/star-battle-icon.png">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anubis Productions">
 <meta property="og:url" content="https://anubisproductions.github.io/play/star-battle/">
-<meta property="og:title" content="Play Star Battle online free: two stars a row, a column and a cage">
+<meta property="og:title" content="Play Star Battle online free: two stars a row and a column">
 <meta property="og:description" content="Two stars in every row, every column and every cage, and never two touching. Playable right now in your browser.">
 <meta property="og:image" content="https://anubisproductions.github.io/assets/star-battle-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Star Battle: the two-stars-a-row logic puzzle">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Play Star Battle online free: two stars a row, a column and a cage">
+<meta name="twitter:title" content="Play Star Battle online free: two stars a row and a column">
 <meta name="twitter:description" content="Two stars in every row, every column and every cage, and never two touching. Playable right now in your browser.">
 <meta name="twitter:image" content="https://anubisproductions.github.io/assets/star-battle-share.png">
 <style>
@@ -136,6 +136,38 @@ body{
 <script src="/assets/analytics.js" defer></script>
 <!-- Offers the home screen, once, after the visit has earned it. -->
 <script src="/assets/install.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Star Battle",
+  "url": "https://anubisproductions.github.io/play/star-battle/",
+  "image": "https://anubisproductions.github.io/assets/star-battle-share.png",
+  "description": "Star Battle, also called Two Not Touch. Two stars in every row, every column and every cage, and no two may touch. Playable in the browser, free, with no install and no account.",
+  "genre": ["Puzzle", "Logic"],
+  "playMode": "SinglePlayer",
+  "applicationCategory": "GameApplication",
+  "gamePlatform": ["Web browser", "Android"],
+  "operatingSystem": ["Any (web browser)", "Android"],
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock" },
+  "publisher": { "@type": "Organization", "name": "Anubis Productions",
+    "url": "https://anubisproductions.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Anubis Productions", "item": "https://anubisproductions.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Puzzles", "item": "https://anubisproductions.github.io/games/" },
+    { "@type": "ListItem", "position": 3, "name": "Star Battle", "item": "https://anubisproductions.github.io/play/star-battle/" }
+  ]
+}
+</script>
 </head>
 <body>
 <iframe id="frame" title="Star Battle" allow="autoplay; fullscreen"></iframe>
@@ -158,6 +190,6 @@ body{
 		+ (shared ? "&set=" + encodeURIComponent(shared) : "");
 })();
 </script>
-<p id="note">Star Battle is made for a phone, so it plays as one here. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dstar-battle">Get it on Google Play</a> &middot; <a href="../../games/">All four puzzles</a> &middot; <a href="../../">Anubis Productions</a></p>
+<p id="note">Star Battle is made for a phone, so it plays as one here. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dstar-battle">Get it on Google Play</a> &middot; <a href="design/">Set a board by hand</a> &middot; <a href="../../games/">All four puzzles</a> &middot; <a href="../../">Anubis Productions</a></p>
 </body>
 </html>

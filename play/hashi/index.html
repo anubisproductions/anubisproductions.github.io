@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Play Hashi online free: the Japanese bridges puzzle</title>
-<meta name="description" content="Play Hashi (Hashiwokakero, Bridges) free in your browser, with no install and no account. The Japanese logic puzzle where you join numbered islands with bridges.">
+<meta name="description" content="Play Hashi (Hashiwokakero, Bridges) free in your browser, no install, no account. Join the numbered islands with bridges until the board is one network.">
 <link rel="canonical" href="https://anubisproductions.github.io/play/hashi/">
 <link rel="icon" href="../../assets/hashi-tile.png">
 
@@ -140,6 +140,38 @@ body{
 <script src="/assets/analytics.js" defer></script>
 <!-- Offers the home screen, once, after the visit has earned it. -->
 <script src="/assets/install.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Hashi",
+  "url": "https://anubisproductions.github.io/play/hashi/",
+  "image": "https://anubisproductions.github.io/assets/hashi-share.png",
+  "description": "Hashi, the bridges puzzle. Join every island with the number of bridges it asks for until the whole board is one network. Playable in the browser, free, with no install and no account.",
+  "genre": ["Puzzle", "Logic"],
+  "playMode": "SinglePlayer",
+  "applicationCategory": "GameApplication",
+  "gamePlatform": ["Web browser", "Android"],
+  "operatingSystem": ["Any (web browser)", "Android"],
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock" },
+  "publisher": { "@type": "Organization", "name": "Anubis Productions",
+    "url": "https://anubisproductions.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Anubis Productions", "item": "https://anubisproductions.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Puzzles", "item": "https://anubisproductions.github.io/games/" },
+    { "@type": "ListItem", "position": 3, "name": "Hashi", "item": "https://anubisproductions.github.io/play/hashi/" }
+  ]
+}
+</script>
 </head>
 <body>
 <iframe id="frame" title="Hashi: Bridges" allow="autoplay; fullscreen"></iframe>
@@ -171,6 +203,6 @@ body{
 		: (m ? "level=" + encodeURIComponent(m[1]) : "game=hashi"));
 })();
 </script>
-<p id="note">Hashi is made for a phone, so it plays as one here. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a> &middot; <a href="../../hashi/how-to-play.html">How to play</a> &middot; <a href="../../games/">All four puzzles</a> &middot; <a href="../../">Anubis Productions</a></p>
+<p id="note">Hashi is made for a phone, so it plays as one here. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a> &middot; <a href="../../hashi/how-to-play.html">How to play</a> &middot; <a href="design/">Set a board by hand</a> &middot; <a href="../../games/">All four puzzles</a> &middot; <a href="../../">Anubis Productions</a></p>
 </body>
 </html>

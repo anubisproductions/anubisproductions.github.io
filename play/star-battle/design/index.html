@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Set a Star Battle board by hand: the free online board designer</title>
+<title>Set a Star Battle board by hand: free board designer</title>
 <meta name="description" content="Draw your own Star Battle board in the browser, put your name on it, and share the finished puzzle as a link. Free, no install, no account.">
 <link rel="canonical" href="https://anubisproductions.github.io/play/star-battle/design/">
 <link rel="icon" href="../../../assets/star-battle-icon.png">
@@ -15,14 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anubis Productions">
 <meta property="og:url" content="https://anubisproductions.github.io/play/star-battle/design/">
-<meta property="og:title" content="Set a Star Battle board by hand: the free online board designer">
+<meta property="og:title" content="Set a Star Battle board by hand: free board designer">
 <meta property="og:description" content="Draw your own Star Battle board in the browser, put your name on it, and share the finished puzzle as a link. Free, no install, no account.">
 <meta property="og:image" content="https://anubisproductions.github.io/assets/star-battle-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Star Battle: the two-stars-a-row logic puzzle">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Set a Star Battle board by hand: the free online board designer">
+<meta name="twitter:title" content="Set a Star Battle board by hand: free board designer">
 <meta name="twitter:description" content="Draw your own Star Battle board in the browser, put your name on it, and share the finished puzzle as a link. Free, no install, no account.">
 <meta name="twitter:image" content="https://anubisproductions.github.io/assets/star-battle-share.png">
 <style>
@@ -136,6 +136,35 @@ body{
 <script src="/assets/analytics.js" defer></script>
 <!-- Offers the home screen, once, after the visit has earned it. -->
 <script src="/assets/install.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Star Battle board designer",
+  "url": "https://anubisproductions.github.io/play/star-battle/design/",
+  "description": "Draw your own Star Battle board in the browser, check that it has exactly one answer, put your name on it and share it as a link.",
+  "applicationCategory": "GameApplication",
+  "browserRequirements": "Requires JavaScript and WebGL",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Anubis Productions",
+    "url": "https://anubisproductions.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Anubis Productions", "item": "https://anubisproductions.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Puzzles", "item": "https://anubisproductions.github.io/games/" },
+    { "@type": "ListItem", "position": 3, "name": "Star Battle", "item": "https://anubisproductions.github.io/play/star-battle/" },
+    { "@type": "ListItem", "position": 4, "name": "Board designer", "item": "https://anubisproductions.github.io/play/star-battle/design/" }
+  ]
+}
+</script>
 </head>
 <body>
 <iframe id="frame" title="Star Battle" allow="autoplay; fullscreen"></iframe>
@@ -158,6 +187,6 @@ body{
 		+ (shared ? "&set=" + encodeURIComponent(shared) : "");
 })();
 </script>
-<p id="note">The Star Battle board designer. Draw a board, check it holds up, then share it. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dstar-battle">Get it on Google Play</a> &middot; <a href="../../../games/">All four puzzles</a> &middot; <a href="../../../">Anubis Productions</a></p>
+<p id="note">The Star Battle board designer. Draw a board, check it holds up, then share it. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dstar-battle">Get it on Google Play</a> &middot; <a href="../">Play Star Battle</a> &middot; Set a board for <a href="../../hashi/design/">Hashi</a> &middot; <a href="../../queens/design/">Queens</a> &middot; <a href="../../tents/design/">Tents</a> &middot; <a href="../../../games/">All four puzzles</a> &middot; <a href="../../../">Anubis Productions</a></p>
 </body>
 </html>

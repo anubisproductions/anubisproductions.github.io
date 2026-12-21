@@ -136,6 +136,35 @@ body{
 <script src="/assets/analytics.js" defer></script>
 <!-- Offers the home screen, once, after the visit has earned it. -->
 <script src="/assets/install.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tents board designer",
+  "url": "https://anubisproductions.github.io/play/tents/design/",
+  "description": "Draw your own Tents board in the browser, check that it has exactly one answer, put your name on it and share it as a link.",
+  "applicationCategory": "GameApplication",
+  "browserRequirements": "Requires JavaScript and WebGL",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Anubis Productions",
+    "url": "https://anubisproductions.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Anubis Productions", "item": "https://anubisproductions.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Puzzles", "item": "https://anubisproductions.github.io/games/" },
+    { "@type": "ListItem", "position": 3, "name": "Tents", "item": "https://anubisproductions.github.io/play/tents/" },
+    { "@type": "ListItem", "position": 4, "name": "Board designer", "item": "https://anubisproductions.github.io/play/tents/design/" }
+  ]
+}
+</script>
 </head>
 <body>
 <iframe id="frame" title="Tents" allow="autoplay; fullscreen"></iframe>
@@ -157,6 +186,6 @@ body{
 	f.src = "../../hashi/game/?game=tents&design=1" + (shared ? "&set=" + encodeURIComponent(shared) : "");
 })();
 </script>
-<p id="note">The Tents board designer. Draw a board, check it holds up, then share it. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dtents">Get it on Google Play</a> &middot; <a href="../../../games/">All four puzzles</a> &middot; <a href="../../../">Anubis Productions</a></p>
+<p id="note">The Tents board designer. Draw a board, check it holds up, then share it. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dtents">Get it on Google Play</a> &middot; <a href="../">Play Tents</a> &middot; Set a board for <a href="../../hashi/design/">Hashi</a> &middot; <a href="../../queens/design/">Queens</a> &middot; <a href="../../star-battle/design/">Star Battle</a> &middot; <a href="../../../games/">All four puzzles</a> &middot; <a href="../../../">Anubis Productions</a></p>
 </body>
 </html>
