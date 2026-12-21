@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anubis Puzzles</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://anubisproductions.github.io/games/">
+<link rel="icon" sizes="32x32" href="/assets/anubis-icon-32.png">
+<link rel="icon" sizes="256x256" href="/assets/anubis-icon-256.png">
+<link rel="apple-touch-icon" href="/assets/anubis-icon-256.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#12100c">
+
+<!-- One redirection page, for every link we hand out anywhere.
+
+     The first attempt at this rule was a folder per post, modelled on
+     /four/. That does not scale and it was never what was asked for: a
+     hundred posts would have meant a hundred near-identical files, each
+     one a thing to build before writing a sentence. This page takes the
+     destination and the campaign from its own query instead, so a new
+     venue is a new link and nothing gets built.
+
+         /go/?to=<key>&s=<source>&m=<medium>&c=<campaign>
+
+     The tags are ordinary utm. Nothing here replaces them: to one of our
+     own pages they go on as a query string and GA4 reads them exactly as
+     it would have read them off the original link. What the hop adds is
+     the one thing a tag alone cannot do, which is make a Play link
+     countable. A Play link never touches our domain, so GA4 cannot see
+     it, and Play Console has no report that breaks a campaign out of
+     &referrer=. Ten correctly tagged Facebook posts in December proved
+     that the hard way. Landing here first puts the click somewhere we
+     can read it, and the referrer still reaches Play intact.
+
+     to= is a key, never a URL. An address taken from the query and
+     forwarded to would make this an open redirect, and our domain would
+     be worth something to somebody sending phishing mail.
+
+     The preview card is the bundle's, because every destination in the
+     map is the same four puzzles. A chat client unfurls the address that
+     was pasted and will not follow a refresh to find a better one. -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anubis Productions">
+<meta property="og:url" content="https://anubisproductions.github.io/games/">
+<meta property="og:title" content="Anubis Puzzles: Hashi, Queens, Star Battle and Tents">
+<meta property="og:description" content="Four logic puzzles. Play them in your browser or set your own board by hand, with no install and no account.">
+<meta property="og:image" content="https://anubisproductions.github.io/assets/bundle-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hashi, Queens, Star Battle and Tents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anubis Puzzles: Hashi, Queens, Star Battle and Tents">
+<meta name="twitter:description" content="Four logic puzzles. Play them in your browser or set your own board by hand, with no install and no account.">
+<meta name="twitter:image" content="https://anubisproductions.github.io/assets/bundle-share.png">
+
+<script>
+window.ANUBIS_GO = (function () {
+	var PLAY = "https://play.google.com/store/apps/details?id=com.anubisproductions.hashi";
+
+	/* Everywhere a link of ours is allowed to land. A key, not an address:
+	   see the note above. Add a line here when a new page is worth pointing
+	   at, which is a great deal rarer than a new post. */
+	var MAP = {
+		"games":        "/games/",
+		"home":         "/",
+		"rules":        "/puzzles/",
+		"design":       "/games/",
+		"hashi":        "/play/hashi/",
+		"queens":       "/play/queens/",
+		"stars":        "/play/star-battle/",
+		"tents":        "/play/tents/",
+		"design-hashi":  "/play/hashi/design/",
+		"design-queens": "/play/queens/design/",
+		"design-stars":  "/play/star-battle/design/",
+		"design-tents":  "/play/tents/design/",
+		"app":          PLAY
+	};
+
+	var q = new URLSearchParams(location.search);
+	function clean(name, fallback) {
+		var v = (q.get(name) || "").replace(/[^A-Za-z0-9._-]/g, "");
+		return v || fallback;
+	}
+	var to = clean("to", "games");
+	var source = clean("s", "link");
+	var medium = clean("m", "redirect");
+	var campaign = clean("c", "untagged");
+	var dest = MAP[to] || MAP["games"];
+	var store = dest.indexOf("play.google.com") >= 0;
+
+	var tag = "utm_source=" + source + "&utm_medium=" + medium +
+		"&utm_campaign=" + campaign;
+	var target = store
+		/* Play wants the whole tag inside one parameter, encoded. */
+		? dest + "&referrer=" + encodeURIComponent(tag)
+		: dest + (dest.indexOf("?") >= 0 ? "&" : "?") + tag;
+
+	/* The hop's own address carries the campaign before the tag loads, so a
+	   click that leaves for Play is attributed to the post rather than to
+	   whatever referrer the chat client felt like sending, which from
+	   Discord is usually nothing at all. */
+	if (store) {
+		window.ANUBIS_HOP = true;
+		try { history.replaceState(null, "", "?" + tag); } catch (e) {}
+	}
+	return { target: target, store: store, campaign: campaign, dest: dest };
+})();
+</script>
+<script>
+/* Loaded only on the way to the store. A hop to one of our own pages needs
+   no tag of its own: the page it lands on counts the visit, with the same
+   campaign, and counting both would put two page views behind one click. */
+if (window.ANUBIS_GO.store) {
+	document.write('<scr' + 'ipt src="/assets/analytics.js"><\/scr' + 'ipt>');
+}
+</script>
+<script>
+(function () {
+	var go = window.ANUBIS_GO;
+	if (go.store && typeof window.gtag === "function") {
+		window.gtag("event", "store_click", {
+			link_url: go.target,
+			store_campaign: go.campaign,
+			surface: location.hostname
+		});
+	}
+	/* Long enough for a store hit to leave, short enough that nobody reads
+	   this page. A hop to one of our own pages has nothing to wait for. */
+	setTimeout(function () { location.replace(go.target); }, go.store ? 600 : 0);
+})();
+</script>
+</head>
+<body>
+<div class="wrap doc">
+
+<header>
+	<h1>Anubis Puzzles</h1>
+	<p class="tagline">Four logic puzzles. One app.</p>
+</header>
+
+<main>
+	<p id="line">One moment.</p>
+	<script>
+	(function () {
+		var go = window.ANUBIS_GO;
+		var p = document.getElementById("line");
+		p.textContent = go.store
+			? "Taking you to Google Play. If nothing happens, "
+			: "Opening the puzzles. If nothing happens, ";
+		var a = document.createElement("a");
+		a.href = go.target;
+		a.textContent = go.store ? "open the store page" : "carry on here";
+		p.appendChild(a);
+		p.appendChild(document.createTextNode("."));
+	})();
+	</script>
+	<noscript>
+	<p>Pick one: <a href="/games/">play in your browser</a> or
+	<a href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi">get the Android app</a>.</p>
+	</noscript>
+
+	<p class="meta">Hashi, Queens, Star Battle and Tents. Every board has
+	exactly one answer and is solvable by reasoning alone.
+	<a href="/puzzles/">About the four puzzles</a> &middot;
+	<a href="/puzzles/privacy.html">Privacy policy</a></p>
+</main>
+
+</div>
+</body>
+</html>
