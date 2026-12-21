@@ -21,13 +21,17 @@
      destination and the campaign from its own query instead, so a new
      venue is a line in a table rather than a page.
 
-         /go/?<code>                                   what gets pasted
-         /go/?to=<key>&s=<source>&m=<medium>&c=<campaign>   the long form
+         /go/?hd.discord.social.ctc-designers
 
-     The code exists because the long form puts three utm_ parameters on
-     the face of a link somebody is about to read in a chat window, and a
-     link that looks like marketing gets treated as marketing. The tags are
-     identical either way: the short form just keeps them on this side.
+     Where it goes, who sent it, how, and what to call the campaign, in
+     one dotted string. Nothing in here is edited to make a link: the only
+     table is the list of places a link is allowed to land, and that grows
+     when the site gains a page, not when somebody writes a post.
+
+     The dots exist because the spelled-out form puts three utm_ parameters
+     on the face of a link a stranger is about to read in a chat window,
+     and a link that looks like marketing is read as marketing. The tags
+     are the same tags; they are just not advertised on the way in.
 
      The tags are ordinary utm. Nothing here replaces them: to one of our
      own pages they go on as a query string and GA4 reads them exactly as
@@ -81,44 +85,61 @@ window.ANUBIS_GO = (function () {
 		"design-queens": "/play/queens/design/",
 		"design-stars":  "/play/star-battle/design/",
 		"design-tents":  "/play/tents/design/",
-		"app":          PLAY
+		"app":          PLAY,
+
+		/* Short names for the same places, because the whole point of the
+		   dotted form is an address somebody can read in one glance. This
+		   map is the only thing in here that is ever edited, and it is
+		   edited when the site gains a page, not when we write a post. */
+		"g":  "/games/",
+		"hd": "/play/hashi/design/",
+		"qd": "/play/queens/design/",
+		"sd": "/play/star-battle/design/",
+		"td": "/play/tents/design/",
+		"h":  "/play/hashi/",
+		"q":  "/play/queens/",
+		"a":  PLAY
 	};
 
 	/* One line per post, and the line is the whole of what a post costs.
 	   The code is what gets pasted, so the address stays short and carries
 	   no utm_ on its face: /go/?ctc-design. The tags are still the same
 	   three utm values, they are just written here instead of in the link. */
-	var CODES = {
-		"ctc-design": ["design", "discord", "social", "ctc-designers"],
-		"ctc-app":    ["app",    "discord", "social", "ctc-designers-app"]
-	};
+	/* Everything a link needs rides in the link, because a table in here
+	   would mean publishing the site every time somebody wants an address.
+	   Mohamed, 2026-12-21: *"are we going to publish everytime i need to
+	   generate a link?"* No.
 
-	var q = new URLSearchParams(location.search);
-	function clean(name, fallback) {
-		var v = (q.get(name) || "").replace(/[^A-Za-z0-9._-]/g, "");
-		return v || fallback;
-	}
+	       /go/?<where>.<source>.<medium>.<campaign>
+	       /go/?<where>.<source>.<campaign>            medium is social
+	       /go/?<where>.<campaign>
 
-	/* A bare query is the code: ?ctc-design, which URLSearchParams reads as
-	   a key with no value. ?p=ctc-design works too, for anywhere that does
-	   not like the bare form. */
-	var code = (location.search.replace(/^\?/, "").split("&")[0] || "");
-	if (code.indexOf("=") >= 0) { code = clean("p", ""); }
-	code = code.replace(/[^A-Za-z0-9._-]/g, "");
+	   Dots, and no utm_ anywhere on the face of it. The three tags are the
+	   same three tags and they land on the destination unchanged; they are
+	   simply not spelled out in something a stranger is about to read in a
+	   chat window. ?x=<the same thing> works where a bare query does not. */
+	var raw = location.search.replace(/^\?/, "").split("&")[0];
+	if (raw.indexOf("=") >= 0) { raw = q.get("x") || ""; }
+	var bits = decodeURIComponent(raw).split(".").map(function (b) {
+		return b.replace(/[^A-Za-z0-9_-]/g, "");
+	}).filter(function (b) { return b !== ""; });
 
 	var to, source, medium, campaign;
-	if (CODES[code]) {
-		to = CODES[code][0];
-		source = CODES[code][1];
-		medium = CODES[code][2];
-		campaign = CODES[code][3];
+	if (bits.length >= 4) {
+		to = bits[0]; source = bits[1]; medium = bits[2]; campaign = bits[3];
+	} else if (bits.length === 3) {
+		to = bits[0]; source = bits[1]; medium = "social"; campaign = bits[2];
+	} else if (bits.length === 2) {
+		to = bits[0]; source = "link"; medium = "redirect"; campaign = bits[1];
 	} else {
-		/* The long form stays, for a one-off that is not worth a line above. */
-		to = clean("to", "games");
+		/* The spelled-out form, for a link written by something that builds
+		   query strings rather than by a person. */
+		to = clean("to", bits[0] || "games");
 		source = clean("s", "link");
 		medium = clean("m", "redirect");
-		campaign = clean("c", code ? code : "untagged");
+		campaign = clean("c", "untagged");
 	}
+
 	var dest = MAP[to] || MAP["games"];
 	var store = dest.indexOf("play.google.com") >= 0;
 
