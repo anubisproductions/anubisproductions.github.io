@@ -19,9 +19,15 @@
      hundred posts would have meant a hundred near-identical files, each
      one a thing to build before writing a sentence. This page takes the
      destination and the campaign from its own query instead, so a new
-     venue is a new link and nothing gets built.
+     venue is a line in a table rather than a page.
 
-         /go/?to=<key>&s=<source>&m=<medium>&c=<campaign>
+         /go/?<code>                                   what gets pasted
+         /go/?to=<key>&s=<source>&m=<medium>&c=<campaign>   the long form
+
+     The code exists because the long form puts three utm_ parameters on
+     the face of a link somebody is about to read in a chat window, and a
+     link that looks like marketing gets treated as marketing. The tags are
+     identical either way: the short form just keeps them on this side.
 
      The tags are ordinary utm. Nothing here replaces them: to one of our
      own pages they go on as a query string and GA4 reads them exactly as
@@ -78,15 +84,41 @@ window.ANUBIS_GO = (function () {
 		"app":          PLAY
 	};
 
+	/* One line per post, and the line is the whole of what a post costs.
+	   The code is what gets pasted, so the address stays short and carries
+	   no utm_ on its face: /go/?ctc-design. The tags are still the same
+	   three utm values, they are just written here instead of in the link. */
+	var CODES = {
+		"ctc-design": ["design", "discord", "social", "ctc-designers"],
+		"ctc-app":    ["app",    "discord", "social", "ctc-designers-app"]
+	};
+
 	var q = new URLSearchParams(location.search);
 	function clean(name, fallback) {
 		var v = (q.get(name) || "").replace(/[^A-Za-z0-9._-]/g, "");
 		return v || fallback;
 	}
-	var to = clean("to", "games");
-	var source = clean("s", "link");
-	var medium = clean("m", "redirect");
-	var campaign = clean("c", "untagged");
+
+	/* A bare query is the code: ?ctc-design, which URLSearchParams reads as
+	   a key with no value. ?p=ctc-design works too, for anywhere that does
+	   not like the bare form. */
+	var code = (location.search.replace(/^\?/, "").split("&")[0] || "");
+	if (code.indexOf("=") >= 0) { code = clean("p", ""); }
+	code = code.replace(/[^A-Za-z0-9._-]/g, "");
+
+	var to, source, medium, campaign;
+	if (CODES[code]) {
+		to = CODES[code][0];
+		source = CODES[code][1];
+		medium = CODES[code][2];
+		campaign = CODES[code][3];
+	} else {
+		/* The long form stays, for a one-off that is not worth a line above. */
+		to = clean("to", "games");
+		source = clean("s", "link");
+		medium = clean("m", "redirect");
+		campaign = clean("c", code ? code : "untagged");
+	}
 	var dest = MAP[to] || MAP["games"];
 	var store = dest.indexOf("play.google.com") >= 0;
 
