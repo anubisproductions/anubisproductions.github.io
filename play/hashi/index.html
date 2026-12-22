@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="Play Hashi online free: the Japanese bridges puzzle">
 <meta name="twitter:description" content="Join the numbered islands with bridges. Playable right now in your browser, with no install and no account.">
 <meta name="twitter:image" content="https://anubisproductions.github.io/assets/hashi-share.png">
+<link rel="stylesheet" href="/style.css">
 <style>
 /* The game is drawn for a phone, and Godot takes the shape of the window it is
    handed. Given a desktop window it stretches into a letterbox and crops its
@@ -39,20 +40,30 @@
 	--gold:#d4af37;
 	--dim:#a2957a;
 	--vh:100vh;
-	--chrome:0px;
+	--chrome:54px;
 }
 @supports (height:100dvh){ :root{ --vh:100dvh; } }
 @media (min-width:700px) and (min-height:560px){ :root{ --chrome:68px; } }
 
 *{ box-sizing:border-box; }
-html,body{ height:100%; }
+html{ scroll-behavior:smooth; }
+html,body{ min-height:100%; }
 body{
 	margin:0;
 	background:radial-gradient(1200px 600px at 50% -10%, #241f17 0%, var(--tomb) 45%, var(--tomb-deep) 100%);
 	color:var(--dim);
 	font-family:Georgia,"Times New Roman",serif;
-	overflow:hidden;
-	touch-action:none;
+	font-size:17px;
+	line-height:1.65;
+	overscroll-behavior-y:none;
+}
+
+/* The game keeps the whole first screen, which is what the body itself used
+   to be. The centring moved here so the page can carry something after it:
+   the article below is the only prose on the page, and a document that is
+   one iframe and six links is one Google can index but can never rank. */
+#stage{
+	min-height:var(--vh);
 	display:flex;
 	flex-direction:column;
 	align-items:center;
@@ -66,6 +77,9 @@ body{
 	border:0;
 	display:block;
 	background:#0b1b33;
+	/* A drag inside the game belongs to the game. Without this the page,
+	   which now scrolls, would slide up under a bridge being drawn. */
+	touch-action:none;
 }
 #note{
 	display:none;
@@ -113,12 +127,44 @@ body{
 	line-height:1.3;
 }
 #note button.cta:hover{ border-color:var(--gold); background:rgba(212,175,55,.1); }
+
+/* A phone never sees #note: there is no room for it beside a portrait board
+   and it would wrap to four lines. The strip is what the phone gets instead,
+   and it is the reason --chrome is no longer zero down there. Before this,
+   a phone was shown no store link at all. */
+#strip{
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:14px;
+	margin:0;
+	padding:0 12px;
+	font-size:13px;
+	letter-spacing:.02em;
+}
+#strip a{ color:var(--gold); text-decoration:none; }
+#strip a.store{
+	background:var(--gold); color:#12100c;
+	border-radius:999px; padding:6px 15px;
+	font-weight:700; line-height:1.3;
+}
+
+/* The article runs on /style.css, the same sheet the rules pages use, so a
+   heading here is the heading there. Only the seam needs saying. */
+#about{
+	border-top:1px solid rgba(212,175,55,.22);
+	margin-top:30px;
+}
+#about main{ padding-top:6px; }
+#about h1{ margin-top:22px; }
+
 @media (min-width:700px) and (min-height:560px){
 	#frame{
 		border-radius:18px;
 		box-shadow:0 0 0 1px rgba(212,175,55,.22), 0 30px 80px rgba(0,0,0,.6);
 	}
 	#note{ display:block; }
+	#strip{ display:none; }
 }
 </style>
 
@@ -174,6 +220,7 @@ body{
 </script>
 </head>
 <body>
+<div id="stage">
 <iframe id="frame" title="Hashi: Bridges" allow="autoplay; fullscreen"></iframe>
 <script>
 /* A link may name a level: ?level=medium-24. The engine inside the frame can
@@ -204,5 +251,74 @@ body{
 })();
 </script>
 <p id="note">Hashi is made for a phone, so it plays as one here. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a> &middot; <a href="../../hashi/how-to-play.html">How to play</a> &middot; <a href="design/">Set a board by hand</a> &middot; <a href="../../games/">All four puzzles</a> &middot; <a href="../../">Anubis Productions</a></p>
+<p id="strip"><a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a> <a href="#about">About Hashi &darr;</a></p>
+</div>
+
+<div class="wrap doc" id="about">
+<main>
+<h1>Play Hashi online, free</h1>
+<p class="meta">Hashi, also called Hashiwokakero or Bridges. One of the four
+puzzles in <a href="/puzzles/">Anubis Puzzles</a>.</p>
+
+<p>The board above is the game itself, not a picture of it. Nothing installs,
+nothing asks you to sign up, and no board is held back behind a payment.</p>
+
+<h2>Laying a bridge, and taking it back</h2>
+<p>Drag from a numbered island towards the island facing it. Dragging the same
+pair a second time doubles the bridge and a third time clears it, and tapping
+the two islands in turn does the same if you would rather not drag. A bridge
+that would cut across another is refused rather than drawn, so the board is
+never left in a state the rules do not allow. Each number fades as the bridges
+reaching that island are counted off, and the puzzle is done the moment every
+number is spent and the whole board is one connected network.</p>
+
+<h2>What is actually loading</h2>
+<p>This is the Android build exported for the web, not a thinner version
+written for a page. Same generator, same solver, same boards. It arrives as a
+single download of about nine megabytes and then runs on your own machine, so
+once the board is on screen the connection can drop and you carry on solving.
+The frame stays portrait because the game is drawn for a phone, and reshaping
+it wide would crop its own artwork away.</p>
+
+<h2>Four boards you can open straight away</h2>
+<p>Each of these is a fixed board with a page of its own, solvable here with
+nothing installed:</p>
+<ul>
+<li><a href="/puzzles/easy-11/">7&times;7, nine islands</a>, a few minutes</li>
+<li><a href="/puzzles/medium-15/">9&times;9, sixteen islands</a></li>
+<li><a href="/puzzles/medium-35/">9&times;9, seventeen islands</a></li>
+<li><a href="/puzzles/hard-8/">12&times;12, twenty-five islands</a>, the better
+part of an hour</li>
+</ul>
+<p>Or <a href="/play/hashi/design/">set a Hashi board by hand</a>: draw your own
+islands and bridges, have it checked for a single answer, sign it and hand it
+to somebody as a link.</p>
+
+<h2>What the app holds that this page does not</h2>
+<p>Boards here are generated fresh and nothing survives closing the tab. The
+app keeps a hundred numbered levels on Easy and a hundred on Medium, with Hard
+and Expert generating without end, across four sizes from 7&times;7 to
+15&times;15. It also carries the board that lands every morning, the tournament
+that scores the week, and a save that follows you onto a new phone. Nineteen
+languages, works with the radio off, free.</p>
+
+<p class="links">
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a>
+<a class="cta secondary" href="/hashi/how-to-play.html">The rules, and the five
+techniques</a>
+</p>
+
+<h2>The other three puzzles</h2>
+<p class="links"><a href="/play/queens/">Play Queens</a> &middot;
+<a href="/play/star-battle/">Play Star Battle</a> &middot;
+<a href="/play/tents/">Play Tents</a> &middot;
+<a href="/games/">All four</a></p>
+
+<a class="back" href="/puzzles/hashi/">&larr; About Hashi</a>
+</main>
+<footer>
+&copy; 2026 Anubis Productions &middot; Cairo, Egypt
+</footer>
+</div>
 </body>
 </html>

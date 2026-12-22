@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="Set a Hashi board by hand: the free online board designer">
 <meta name="twitter:description" content="Draw your own Hashi board in the browser, put your name on it, and share the finished puzzle as a link. Free, no install, no account.">
 <meta name="twitter:image" content="https://anubisproductions.github.io/assets/hashi-share.png">
+<link rel="stylesheet" href="/style.css">
 <style>
 /* The game is drawn for a phone, and Godot takes the shape of the window it is
    handed. Given a desktop window it stretches into a letterbox and crops its
@@ -39,20 +40,30 @@
 	--gold:#d4af37;
 	--dim:#a2957a;
 	--vh:100vh;
-	--chrome:0px;
+	--chrome:54px;
 }
 @supports (height:100dvh){ :root{ --vh:100dvh; } }
 @media (min-width:700px) and (min-height:560px){ :root{ --chrome:68px; } }
 
 *{ box-sizing:border-box; }
-html,body{ height:100%; }
+html{ scroll-behavior:smooth; }
+html,body{ min-height:100%; }
 body{
 	margin:0;
 	background:radial-gradient(1200px 600px at 50% -10%, #241f17 0%, var(--tomb) 45%, var(--tomb-deep) 100%);
 	color:var(--dim);
 	font-family:Georgia,"Times New Roman",serif;
-	overflow:hidden;
-	touch-action:none;
+	font-size:17px;
+	line-height:1.65;
+	overscroll-behavior-y:none;
+}
+
+/* The game keeps the whole first screen, which is what the body itself used
+   to be. The centring moved here so the page can carry something after it:
+   the article below is the only prose on the page, and a document that is
+   one iframe and six links is one Google can index but can never rank. */
+#stage{
+	min-height:var(--vh);
 	display:flex;
 	flex-direction:column;
 	align-items:center;
@@ -66,6 +77,9 @@ body{
 	border:0;
 	display:block;
 	background:#0b1b33;
+	/* A drag inside the game belongs to the game. Without this the page,
+	   which now scrolls, would slide up under a bridge being drawn. */
+	touch-action:none;
 }
 #note{
 	display:none;
@@ -113,12 +127,44 @@ body{
 	line-height:1.3;
 }
 #note button.cta:hover{ border-color:var(--gold); background:rgba(212,175,55,.1); }
+
+/* A phone never sees #note: there is no room for it beside a portrait board
+   and it would wrap to four lines. The strip is what the phone gets instead,
+   and it is the reason --chrome is no longer zero down there. Before this,
+   a phone was shown no store link at all. */
+#strip{
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:14px;
+	margin:0;
+	padding:0 12px;
+	font-size:13px;
+	letter-spacing:.02em;
+}
+#strip a{ color:var(--gold); text-decoration:none; }
+#strip a.store{
+	background:var(--gold); color:#12100c;
+	border-radius:999px; padding:6px 15px;
+	font-weight:700; line-height:1.3;
+}
+
+/* The article runs on /style.css, the same sheet the rules pages use, so a
+   heading here is the heading there. Only the seam needs saying. */
+#about{
+	border-top:1px solid rgba(212,175,55,.22);
+	margin-top:30px;
+}
+#about main{ padding-top:6px; }
+#about h1{ margin-top:22px; }
+
 @media (min-width:700px) and (min-height:560px){
 	#frame{
 		border-radius:18px;
 		box-shadow:0 0 0 1px rgba(212,175,55,.22), 0 30px 80px rgba(0,0,0,.6);
 	}
 	#note{ display:block; }
+	#strip{ display:none; }
 }
 </style>
 
@@ -171,6 +217,7 @@ body{
 </script>
 </head>
 <body>
+<div id="stage">
 <iframe id="frame" title="Hashi: Bridges" allow="autoplay; fullscreen"></iframe>
 <script>
 /* A link may name a level: ?level=medium-24. The engine inside the frame can
@@ -197,5 +244,60 @@ body{
 })();
 </script>
 <p id="note">The Hashi board designer. Draw a board, check it holds up, then share it. &middot; <button type="button" class="cta secondary" data-install hidden>Add to home screen</button> &middot; <a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a> &middot; <a href="../../../hashi/how-to-play.html">How to play</a> &middot; <a href="../">Play Hashi</a> &middot; Set a board for <a href="../../queens/design/">Queens</a> &middot; <a href="../../star-battle/design/">Star Battle</a> &middot; <a href="../../tents/design/">Tents</a> &middot; <a href="../../../games/">All four puzzles</a> &middot; <a href="../../../">Anubis Productions</a></p>
+<p id="strip"><a class="store" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a> <a href="#about">About the designer &darr;</a></p>
+</div>
+
+<div class="wrap doc" id="about">
+<main>
+<h1>Set a Hashi board by hand</h1>
+<p class="meta">The free Hashi board designer, in your browser. Part of
+<a href="/puzzles/">Anubis Puzzles</a>.</p>
+
+<p>Draw your own Hashi puzzle above, have it checked, put your name on it and
+hand it to somebody as a link. Nothing installs and there is no account at
+either end.</p>
+
+<h2>Drawing the board</h2>
+<p>Pick a size, then tap the dots to put islands down; two is the minimum the
+puzzle makes sense at. Drag between two islands that face each other to lay a
+bridge, and drag the same pair again for a double. What you are drawing is the
+answer rather than the puzzle: every number on every island is counted off the
+bridges you laid, so there is no clue to type anywhere. A bridge that would
+cross one already there is refused, and no island will take more than the rules
+let it.</p>
+
+<h2>Check it, before anybody else sees it</h2>
+<p>Check it runs the board through the same solver every published level goes
+through, and answers in a line. Nothing solves this. More than one answer, so
+it is not a puzzle yet. It cannot be finished by reasoning alone, only by
+guessing. Or it holds up, and it tells you which band it came out at, from Easy
+to Expert. That last part is usually the surprise: a board that was a struggle
+to draw often solves itself in a minute.</p>
+
+<h2>Your name on it, and the link</h2>
+<p>The signature is the name that goes on the board, and whoever opens your
+link sees it under the title as the setter. Save it keeps the board on this
+device, waiting under Your boards next time you come back. Copy link puts the
+whole puzzle inside the address itself, so nothing of yours is stored on our
+side and the person you send it to needs no account to play it. A very large
+Hashi board can outrun what a chat app will carry in one address, and the
+designer says so instead of handing you a broken link.</p>
+
+<h2>Set a board for the other three</h2>
+<p class="links"><a href="/play/queens/design/">Queens</a> &middot;
+<a href="/play/star-battle/design/">Star Battle</a> &middot;
+<a href="/play/tents/design/">Tents</a></p>
+
+<p class="links">
+<a class="cta" href="/play/hashi/">Play Hashi instead</a>
+<a class="cta secondary" href="https://play.google.com/store/apps/details?id=com.anubisproductions.hashi&amp;referrer=utm_source%3Danubis-site%26utm_medium%3Dweb%26utm_campaign%3Dweb-build">Get it on Google Play</a>
+</p>
+
+<a class="back" href="/puzzles/hashi/">&larr; About Hashi</a>
+</main>
+<footer>
+&copy; 2026 Anubis Productions &middot; Cairo, Egypt
+</footer>
+</div>
 </body>
 </html>
