@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to play Star Battle: rules and solving techniques</title>
-<meta name="description" content="The rules of Star Battle, also published as Two Not Touch, and the five techniques that solve every board without guessing.">
+<title>Star Battle rules and strategy: how to solve Two Not Touch</title>
+<meta name="description" content="The rules of Star Battle, the puzzle also published as Two Not Touch, and the techniques that solve every board without guessing: full units, crowding, the 2x2 block and boxed-in regions.">
 <link rel="canonical" href="https://anubisproductions.github.io/puzzles/star-battle/how-to-play/">
 <link rel="icon" sizes="32x32" href="/assets/anubis-icon-32.png">
 <link rel="icon" sizes="256x256" href="/assets/anubis-icon-256.png">
@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anubis Productions">
 <meta property="og:url" content="https://anubisproductions.github.io/puzzles/star-battle/how-to-play/">
-<meta property="og:title" content="How to play Star Battle: rules and solving techniques">
-<meta property="og:description" content="The rules of Star Battle, also published as Two Not Touch, and the five techniques that solve every board without guessing.">
+<meta property="og:title" content="Star Battle rules and strategy: how to solve Two Not Touch">
+<meta property="og:description" content="The rules of Star Battle, also published as Two Not Touch, and the techniques that solve every board without guessing.">
 <meta property="og:image" content="https://anubisproductions.github.io/assets/star-battle-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How to play Star Battle: rules and solving techniques">
-<meta name="twitter:description" content="The rules of Star Battle, also published as Two Not Touch, and the five techniques that solve every board without guessing.">
+<meta name="twitter:title" content="Star Battle rules and strategy: how to solve Two Not Touch">
+<meta name="twitter:description" content="The rules of Star Battle, also published as Two Not Touch, and the techniques that solve every board without guessing.">
 <meta name="twitter:image" content="https://anubisproductions.github.io/assets/star-battle-share.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#12100c">
@@ -28,12 +28,50 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "How to play Star Battle: rules and solving techniques",
-  "description": "The rules of Star Battle, also published as Two Not Touch, and the five techniques that solve every board without guessing.",
+  "headline": "Star Battle rules and strategy: how to solve Two Not Touch",
+  "description": "The rules of Star Battle, also published as Two Not Touch, and the techniques that solve every board without guessing.",
   "image": "https://anubisproductions.github.io/assets/star-battle-share.png",
   "author": { "@type": "Organization", "name": "Anubis Productions" },
   "publisher": { "@type": "Organization", "name": "Anubis Productions" },
   "mainEntityOfPage": "https://anubisproductions.github.io/puzzles/star-battle/how-to-play/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the rules of Star Battle?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Place exactly two stars in every row, every column and every outlined region, and never let two stars touch, not even corner to corner. A 2-star board of size N has N regions and 2N stars in total." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Two Not Touch the same as Star Battle?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Two Not Touch is the name the New York Times uses for the two-star version of Star Battle. The rules are identical: two stars in every row, column and region, and no two stars touching at an edge or a corner." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can two stars touch diagonally?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. A star rules out all eight squares around it, corners included. This is why two stars in the same row always have at least one empty column between them." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many stars can fit in a 2x2 block?",
+      "acceptedAnswer": { "@type": "Answer", "text": "At most one. All four squares of any 2 by 2 block touch each other, so a second star there would be adjacent to the first. This is one of the most useful eliminations on a crowded board." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you start a Star Battle puzzle?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Start with the smallest or most awkwardly shaped regions, and count what each unit still owes rather than what it has. A region squeezed into two rows claims both of those rows' stars before you place anything." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Star Battle ever need guessing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A proper board does not. Every board in Anubis Puzzles is generated with exactly one answer and then handed to a solver that is only allowed to reason. Boards that solver cannot finish are thrown away." }
+    }
+  ]
 }
 </script>
 <script src="/assets/install.js"></script>
@@ -64,14 +102,15 @@
 	<p class="meta">One of the four puzzles in
 	<a href="/puzzles/">Anubis Puzzles</a>, free on Google Play.</p>
 
-	<p><strong>Star Battle</strong> is played on a grid split into regions, and it is also published as <strong>Two Not Touch</strong>. Every row, every column and every region holds exactly two stars, and no two stars may touch, not even at a corner.</p>
+	<p><strong>Star Battle</strong> is played on a grid split into regions, and the two-star version is also published as <strong>Two Not Touch</strong>, which is the name the New York Times uses for it. Every row, every column and every region holds exactly two stars, and no two stars may touch, not even at a corner.</p>
 
 	<p>It is Queens with the volume up. The second star is not a small change: a single queen in a row tells you where it is, while two stars in a row tell you where they are not, and almost all of the work moves from placing to eliminating.</p>
 
-	<h2>The rules</h2>
+	<h2>The rules of Star Battle</h2>
 	<ul>
-		<li>Every row, every column and every colour holds exactly two stars.</li>
+		<li>Every row, every column and every region holds exactly two stars.</li>
 		<li>No two stars may touch, not even corner to corner.</li>
+		<li>A board of size N has N regions and 2N stars in all.</li>
 		<li>Tap a square to cross it off, again for a star, and again to clear it.</li>
 		<li>Drag across squares to cross off several at once.</li>
 	</ul>
@@ -84,20 +123,33 @@
 	the order it does it, and it is the same reasoning the hint quotes at you
 	when you are stuck.</p>
 
-	<h3>1. The unit that is full</h3>
+	<h3>1. The full unit: a row, column or region with both its stars</h3>
 	<p>Two stars in a row, and the rest of the row is dead. Two in a region, and the region is spent. Worth running after every single placement, because a region finishing is what frees the rows crossing it.</p>
 
-	<h3>2. Touching</h3>
+	<h3>2. Crowding: a star kills all eight neighbours</h3>
 	<p>A star kills its eight neighbours. It bites harder here than in Queens, because the second star of a row has to clear the first one, so two stars in one row are always separated by at least one empty column. A row with only three live squares in a line has its stars at the two ends.</p>
 
-	<h3>3. The squares that are left</h3>
+	<h3>3. The 2&times;2 block: never more than one star</h3>
+	<p>Every square in a 2&times;2 block touches every other, so a block of four can hold at most one star. Read it the other way and it is a counting tool: a region that fits inside a single 2&times;2 block can never hold two stars, so it must be borrowing one from a neighbour, and two regions that together fill only a 2&times;3 strip cannot hold four stars between them. On a crowded board this is the elimination that does the most work for the least effort.</p>
+
+	<h3>4. Counting: live squares against stars still owed</h3>
 	<p>A unit needing two stars with exactly two live squares takes both. One needing two with three live squares in a row takes the ends. Counting live squares against stars still owed is the whole game, and it is why crossing off is worth more than placing.</p>
 
-	<h3>4. The region that is boxed in</h3>
+	<h3>5. The boxed-in region: n regions inside n lines</h3>
 	<p>A region lying entirely within two rows uses both of those rows' stars, so the rest of those rows is dead. Two regions sharing the same two rows fill them between them. This generalises: any n regions confined to n rows own those rows completely. Nothing else opens a hard Star Battle board as reliably.</p>
 
-	<h3>5. The square that leaves nowhere</h3>
+	<h3>6. The contradiction: a placement that starves a unit</h3>
 	<p>Try a star in your head. If it leaves a row, a column or a region unable to reach two stars, it was wrong. The mirror again: if ruling a square out is what leaves a unit short, the star belongs there. Every board in the app is checked to be reachable this way, so the move you cannot find is never behind a guess.</p>
+
+	<h2>A worked opening</h2>
+	<p>Take a 10&times;10 board. The top-left region is five squares and all of them sit in rows 1 and 2.</p>
+	<ol>
+		<li>That region needs two stars and has only rows 1 and 2 to put them in, so between them those two rows have at most two stars left for everyone else. In fact the region takes one from each row, because two stars in the same row of a five-square region squeezed into a corner would have to touch. Check the shape before you commit to that.</li>
+		<li>Cross off the rest of rows 1 and 2 outside the region. Two rows are now down to five candidate squares.</li>
+		<li>Look at the 2&times;2 blocks inside those five squares. Any block of four that lies wholly inside the region can hold only one star, which usually leaves exactly one pair of squares that can carry both.</li>
+		<li>Place the pair, cross off their eight neighbours each, and every column they sit in loses a star from its quota. That is the chain started, and the rest of the board unwinds the same way.</li>
+	</ol>
+	<p>Confine regions to lines, count what is owed, use the 2&times;2 block to kill the rest, place, repeat.</p>
 
 	<h2>A way to work</h2>
 	<ul>
@@ -113,9 +165,29 @@
 		<li><strong>Ignoring columns.</strong> Rows and regions are visible, columns are not, and they are the constraint that usually breaks a stuck board.</li>
 	</ul>
 
+	<h2>Questions people ask</h2>
+
+	<h3>Is Two Not Touch the same as Star Battle?</h3>
+	<p>Yes. Two Not Touch is the name the New York Times uses for the two-star version. The rules are identical: two stars in every row, column and region, and no two stars touching at an edge or a corner.</p>
+
+	<h3>Can two stars touch diagonally?</h3>
+	<p>No. A star rules out all eight squares around it, corners included. This is why two stars in the same row always have at least one empty column between them.</p>
+
+	<h3>How many stars can fit in a 2&times;2 block?</h3>
+	<p>At most one. All four squares touch each other, so a second star there would be adjacent to the first.</p>
+
+	<h3>How do you start a Star Battle puzzle?</h3>
+	<p>Smallest and most awkward regions first, and count what each unit still owes rather than what it has. A region squeezed into two rows claims both of those rows' stars before you place anything.</p>
+
+	<h3>Does Star Battle ever need guessing?</h3>
+	<p>A proper board does not. Every board here is generated with exactly one answer and then handed to a solver that is only allowed to reason. Boards that solver cannot finish are thrown away.</p>
+
+	<h3>How is Star Battle different from Queens?</h3>
+	<p><a href="/puzzles/queens/how-to-play/">Queens</a> is the one-star case with colours instead of outlined regions. One star per unit means finding a queen tells you where it is; two stars per unit mostly tells you where they are not, so Star Battle is the heavier counting puzzle of the two.</p>
+
 	<h2>Play it</h2>
 	<p>Star Battle is one of the four puzzles in Anubis Puzzles, free on Android.
-	Four sizes, 8×8 up to 11×11. A hundred levels each on Easy and Medium to learn on, then Hard
+	Four sizes, 8&times;8 up to 11&times;11. A hundred levels each on Easy and Medium to learn on, then Hard
 	and Expert that do not run out, a daily challenge and a weekly tournament.
 	It plays with no connection, in nineteen languages, and it is free, paid
 	for by ads.</p>

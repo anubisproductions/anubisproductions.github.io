@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to play Tents: rules and solving techniques</title>
-<meta name="description" content="The rules of Tents and Trees, and the six techniques that solve every board without guessing.">
+<title>Tents and Trees rules and strategy: how to solve any board</title>
+<meta name="description" content="The rules of Tents and Trees, also published as Campsite, and the six techniques that solve every board without guessing: reachable grass, full lines, no touching, forced trees, counting and pairing.">
 <link rel="canonical" href="https://anubisproductions.github.io/puzzles/tents/how-to-play/">
 <link rel="icon" sizes="32x32" href="/assets/anubis-icon-32.png">
 <link rel="icon" sizes="256x256" href="/assets/anubis-icon-256.png">
@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anubis Productions">
 <meta property="og:url" content="https://anubisproductions.github.io/puzzles/tents/how-to-play/">
-<meta property="og:title" content="How to play Tents: rules and solving techniques">
-<meta property="og:description" content="The rules of Tents and Trees, and the six techniques that solve every board without guessing.">
+<meta property="og:title" content="Tents and Trees rules and strategy: how to solve any board">
+<meta property="og:description" content="The rules of Tents and Trees, also published as Campsite, and the six techniques that solve every board without guessing.">
 <meta property="og:image" content="https://anubisproductions.github.io/assets/tents-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How to play Tents: rules and solving techniques">
-<meta name="twitter:description" content="The rules of Tents and Trees, and the six techniques that solve every board without guessing.">
+<meta name="twitter:title" content="Tents and Trees rules and strategy: how to solve any board">
+<meta name="twitter:description" content="The rules of Tents and Trees, also published as Campsite, and the six techniques that solve every board without guessing.">
 <meta name="twitter:image" content="https://anubisproductions.github.io/assets/tents-share.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#12100c">
@@ -28,12 +28,50 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "How to play Tents: rules and solving techniques",
-  "description": "The rules of Tents and Trees, and the six techniques that solve every board without guessing.",
+  "headline": "Tents and Trees rules and strategy: how to solve any board",
+  "description": "The rules of Tents and Trees, also published as Campsite, and the six techniques that solve every board without guessing.",
   "image": "https://anubisproductions.github.io/assets/tents-share.png",
   "author": { "@type": "Organization", "name": "Anubis Productions" },
   "publisher": { "@type": "Organization", "name": "Anubis Productions" },
   "mainEntityOfPage": "https://anubisproductions.github.io/puzzles/tents/how-to-play/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the rules of Tents and Trees?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Pitch exactly one tent beside every tree, up, down, left or right but never diagonally. No two tents may touch, not even at a corner. The numbers down the side and along the bottom say how many tents each row and column holds, and there are as many tents as trees." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a tent be diagonal to its tree?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. A tent pairs with its tree orthogonally, up, down, left or right. Diagonals matter only for the other rule, which is that no two tents may touch, corners included." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can one tent serve two trees?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Tents and trees match one to one. A tent sitting next to two trees still pairs with only one of them, and the other tree still needs a tent of its own. This is the commonest way to fill a board that satisfies every row and column number and is still wrong." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you start a Tents and Trees puzzle?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Put grass on every square that has no tree directly above, below, left or right of it. That is free, it costs no reasoning, and it usually clears about a third of the board before you place a single tent. Then take any row or column numbered zero." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Tents and Trees the same as Campsite?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Campsite is the name some puzzle magazines use for the same puzzle. It also appears as Tents, Tents and Trees, and Camping. The rules are identical in each." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many tents are on the board?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Exactly as many as there are trees, because every tree takes one tent and no tent is shared. The row and column numbers always add up to the number of trees, which is a quick way to check you have read the board correctly." }
+    }
+  ]
 }
 </script>
 <script src="/assets/install.js"></script>
@@ -66,13 +104,14 @@
 
 	<p><strong>Tents</strong>, in full <strong>Tents and Trees</strong>, is a logic puzzle on a grid with trees scattered over it. You pitch one tent beside every tree, up, down, left or right but never diagonally, no two tents may touch even at a corner, and the numbers down the side and along the bottom say how many tents each row and column holds.</p>
 
-	<p>The pairing is what people get wrong: it is one tent per tree, matched one to one. A tent next to two trees still only pairs with one of them, and the other tree still needs a tent of its own.</p>
+	<p>Puzzle magazines also publish it as <strong>Campsite</strong> and as <strong>Camping</strong>, with the same rules under each name. The pairing is what people get wrong: it is one tent per tree, matched one to one. A tent next to two trees still only pairs with one of them, and the other tree still needs a tent of its own.</p>
 
-	<h2>The rules</h2>
+	<h2>The rules of Tents and Trees</h2>
 	<ul>
 		<li>Every tree has exactly one tent beside it, up, down, left or right.</li>
 		<li>No two tents may touch, not even corner to corner.</li>
 		<li>The numbers say how many tents that row or column holds.</li>
+		<li>There are exactly as many tents as trees, so the numbers add up to the tree count.</li>
 		<li>Tap a square for grass, again for a tent, and again to clear it. Drag to lay grass across several.</li>
 	</ul>
 
@@ -84,23 +123,34 @@
 	the order it does it, and it is the same reasoning the hint quotes at you
 	when you are stuck.</p>
 
-	<h3>1. Grass where no tree can reach</h3>
+	<h3>1. Unreachable squares: grass where no tree can reach</h3>
 	<p>Any square with no tree directly above, below, left or right of it can never hold a tent. Sweeping those to grass at the very start costs nothing and usually clears a third of the board. Do it before anything else.</p>
 
-	<h3>2. The line that is full</h3>
+	<h3>2. Full and zero lines: a row that owes nothing</h3>
 	<p>A row whose number is already met gets grass in every remaining square, and so does a row numbered zero, which is met before you start. Both are free and both are easy to walk past.</p>
 
-	<h3>3. Touching</h3>
+	<h3>3. No touching: a tent grasses all eight neighbours</h3>
 	<p>A tent puts grass on all eight neighbours. Combined with the line counts this is where most of the board falls: a tent near the top of a column often settles the square below it in two other lines at once.</p>
 
-	<h3>4. The tree with one place left</h3>
+	<h3>4. The forced tree: three sides grassed</h3>
 	<p>When three of a tree's four sides are grass, the tent goes on the fourth. Re-check every tree next to a square you have just grassed, because this is the move that chains.</p>
 
-	<h3>5. The count that fills a line</h3>
+	<h3>5. Counting: live squares against tents still owed</h3>
 	<p>A row owing three tents with exactly three live squares takes all three. The same in reverse: a row owing one with its live squares all adjacent means whichever one it is, their shared neighbours in the crossing columns can be grassed.</p>
 
-	<h3>6. Pairing</h3>
+	<h3>6. Pairing: trees and tents match one to one</h3>
 	<p>Tents and trees match one to one, so count them in a region of the board, not just in a line. Two trees that can only reach the same two squares use both of those squares, and no third tree may touch them. A board that looks finished and is not usually fails here: the tents are in the right lines and one tree has been left with nobody.</p>
+
+	<h2>A worked opening</h2>
+	<p>Take a 10&times;10 board with 14 trees. The row numbers add to 14 and so do the column numbers, which is the first thing to check.</p>
+	<ol>
+		<li>Grass every square with no tree orthogonally beside it. On a typical board this clears thirty to forty squares and takes no thinking at all.</li>
+		<li>Grass every row and column numbered zero. Those two sweeps together usually leave fewer than a third of the squares live.</li>
+		<li>Look for a tree with only one live neighbour left and pitch its tent. Then grass that tent's eight neighbours, which often forces a second tree immediately.</li>
+		<li>Take any line where the number now equals the live squares and fill it, then grass the neighbours of everything you just placed.</li>
+		<li>When the easy moves run out, go back to pairing. Find a cluster of trees whose reachable squares overlap and work out how many squares that cluster needs. If three trees can only reach three squares between them, those three squares are tents and nothing else may touch them.</li>
+	</ol>
+	<p>Grass first, tents second, and go back to the pairing whenever the counting stalls.</p>
 
 	<h2>A way to work</h2>
 	<ul>
@@ -116,9 +166,29 @@
 		<li><strong>Trusting the row counts alone.</strong> Every number can be satisfied and the board still be unsolved, because the pairing is a separate condition.</li>
 	</ul>
 
+	<h2>Questions people ask</h2>
+
+	<h3>Can a tent be diagonal to its tree?</h3>
+	<p>No. A tent pairs with its tree orthogonally, up, down, left or right. Diagonals matter only for the other rule, which is that no two tents may touch, corners included.</p>
+
+	<h3>Can one tent serve two trees?</h3>
+	<p>No. A tent sitting next to two trees still pairs with only one of them, and the other tree still needs a tent of its own. This is the commonest way to fill a board that satisfies every number and is still wrong.</p>
+
+	<h3>How many tents are on the board?</h3>
+	<p>Exactly as many as there are trees. The row and column numbers always add up to the tree count, which is a quick way to check you have read the board correctly.</p>
+
+	<h3>How do you start?</h3>
+	<p>Grass every square with no tree directly above, below, left or right of it, then grass every line numbered zero. Both are free and together they usually clear most of the board.</p>
+
+	<h3>Is Tents and Trees the same as Campsite?</h3>
+	<p>Yes. Campsite is the name some puzzle magazines use, and it also appears as Tents, Tents and Trees, and Camping. The rules are identical under each.</p>
+
+	<h3>Does a Tents board ever need guessing?</h3>
+	<p>A proper one does not. Every board here is generated with exactly one answer and then handed to a solver that is only allowed to reason. Boards that solver cannot finish are thrown away.</p>
+
 	<h2>Play it</h2>
 	<p>Tents is one of the four puzzles in Anubis Puzzles, free on Android.
-	Four sizes, 8×8 up to 12×12. A hundred levels each on Easy and Medium to learn on, then Hard
+	Four sizes, 8&times;8 up to 12&times;12. A hundred levels each on Easy and Medium to learn on, then Hard
 	and Expert that do not run out, a daily challenge and a weekly tournament.
 	It plays with no connection, in nineteen languages, and it is free, paid
 	for by ads.</p>
