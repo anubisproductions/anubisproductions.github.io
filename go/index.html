@@ -126,6 +126,32 @@ window.ANUBIS_GO = (function () {
 	   same three tags and they land on the destination unchanged; they are
 	   simply not spelled out in something a stranger is about to read in a
 	   chat window. ?x=<the same thing> works where a bare query does not. */
+	/* The two readers the forms below need. Both were used before they
+	   existed: ?x= threw "q is not defined" and a bare /go/ threw "clean
+	   is not defined", and in both cases the whole script died before the
+	   redirect, leaving a visitor on "One moment." for good. Only the
+	   dotted form was ever handed out, so no posted link was hurt, but a
+	   bare /go/ is what anybody gets who trims the query off one of ours. */
+	var q = (function () {
+		var out = {};
+		location.search.replace(/^\?/, "").split("&").forEach(function (pair) {
+			if (!pair) { return; }
+			var i = pair.indexOf("=");
+			var k = i < 0 ? pair : pair.slice(0, i);
+			var v = i < 0 ? "" : pair.slice(i + 1);
+			try { out[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, " ")); }
+			catch (e) { out[k] = v; }
+		});
+		return { get: function (k) { return Object.prototype.hasOwnProperty.call(out, k) ? out[k] : null; } };
+	})();
+
+	/* Same character rule as the dotted form, so neither way in can put
+	   anything but a plain word into a utm value. */
+	function clean(name, fallback) {
+		var v = (q.get(name) || "").replace(/[^A-Za-z0-9_-]/g, "");
+		return v === "" ? fallback : v;
+	}
+
 	var raw = location.search.replace(/^\?/, "").split("&")[0];
 	if (raw.indexOf("=") >= 0) { raw = q.get("x") || ""; }
 	var bits = decodeURIComponent(raw).split(".").map(function (b) {
